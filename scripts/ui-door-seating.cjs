@@ -213,6 +213,21 @@ async function door(browser, run, ev) {
     const label = plain(await tick.innerText());
     check(server === 4, `${run.tag} answering 1 coming in now saves 4 of 4`, `server ${server}, button "${label}"`);
     await shot(page, run, "door-four-of-four");
+    run.offlineOnPurpose = true;
+    try {
+      await ctx.setOffline(true);
+      await page.locator(".toast button", { hasText: w.undo }).click();
+      const warning = page.getByRole("alert").filter({ hasText: run.lang === "ar" ? "التراجع" : "undo" });
+      await warning.waitFor({ timeout: 4000 });
+      await shot(page, run, "door-undo-offline");
+      await ctx.setOffline(false);
+      await warning.getByRole("button", { name: run.lang === "ar" ? "إعادة المحاولة" : "Try again" }).click();
+      await warning.waitFor({ state: "hidden" });
+      check((await arrivalOf(g.party.id)) === 3, `${run.tag} retrying a failed undo restores the previous three arrivals`);
+    } finally {
+      await ctx.setOffline(false);
+      run.offlineOnPurpose = false;
+    }
   });
 
   await step(`${run.tag} the search finds the guest with no seat first`, async () => {
