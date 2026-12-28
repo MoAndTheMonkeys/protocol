@@ -149,7 +149,7 @@ A send by hand or a scheduled send of more than 99 messages, and an outside send
 
 ## 6. Import undo
 
-**Holds.** Undoing an import puts back what was there before it. The rows it added that nobody edited since are removed (soft-deleted), and edited ones are kept. Its guest details are switched off for the event. The blanks it filled on directory people (phone, email, honorific, position, entity) are cleared where the person was not edited since. Its history lines stay. An undo sent twice lands once.
+**Holds.** Undoing an import puts back what was there before it. It keeps guests edited since the import, guests with an active answer link and guests with an outgoing message that has not failed. It soft-deletes the other rows it added. Its guest details are switched off for the event. The blanks it filled on directory people (phone, email, honorific, position, entity) are cleared where the person was not edited since. Its history lines stay. An undo sent twice lands once.
 
 **By design.** Guest details an import created in the organisation's library stay there, switched off for the event. An imported guest placed on the board and then undone leaves a gap, as any deleted guest does (2a). The answers import (`routes/sender/answerImports.ts`) puts back statuses and the needs-call flag only where untouched since, and its undo is not a decision about attendance (12).
 
@@ -178,7 +178,7 @@ A send by hand or a scheduled send of more than 99 messages, and an outside send
 ## 9 to 11. Links, webhooks and refusals
 
 - **9. A guest's answer link reaches that guest only.** `tokenRow` in `routes/public.ts` joins token, guest and event on one organisation and refuses a revoked link or a deleted guest. `invariants-access.prop.test.ts` answers with any seats and session id: nothing of another guest or event is shown or changed. When the team corrects a number or an email a link already went to, that link still opens until a person stops it: the guest's panel and the person's page say so and offer the button, because a change that keeps the guest reachable at the old contact must not cut the guest off. `oldLinks.test.ts` proves both sides, and `whoReplied.test.ts` stops an invitation in the middle of a reply. A card's link names no recipient, so the panel cannot offer it; «Cancel the answer links» stops it.
-- **10. A WhatsApp webhook reaches the organisation it names only.** `processHook`, `outboundBy` and `whoseNumber` in `invitations/replies.ts` all filter by organisation. The same test sends statuses and replies naming another organisation's message ids, references and numbers: they change nothing there.
+- **10. A WhatsApp webhook reaches the organisation it names only.** `processHook`, `outboundBy` and `whoseNumber` in `invitations/replies.ts` all filter by organisation. The same test sends statuses and replies naming another organisation's message ids, references and numbers: they change nothing there. A reply and its call mark land together. Follow-up clears only the mark the host read with the messages. `whoReplied.test.ts` covers two replies in the same second.
 - **11. A refused request changes nothing.** `invariants-api` compares the organisation's rows before and after each refused request, about 200 in a run.
 
 ## 12. A returned sender sheet

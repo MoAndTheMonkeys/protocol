@@ -122,10 +122,11 @@ export function GuestMessages({
   replies,
   stopped,
   oldLink,
+  needsCallAt,
   role,
   readOnly = false,
   onSend,
-  onCleared,
+  onClear,
   onRevoked,
   onOldLinkStopped,
 }: {
@@ -134,14 +135,18 @@ export function GuestMessages({
   replies: Reply[];
   stopped: boolean;
   oldLink: boolean;
+  needsCallAt: number | undefined;
   role: Role;
   readOnly?: boolean;
   onSend: () => void;
-  onCleared: () => void;
+  onClear: (cleared: boolean) => void;
   onRevoked: (n: number) => void;
   onOldLinkStopped: (sendNext: boolean) => Promise<void>;
 }) {
-  const act = useAction((e) => (e instanceof ApiError && e.code === "stale" ? t.linksNotStopped : t.errorGeneric));
+  const act = useAction((e) => {
+    const code = e instanceof ApiError ? e.code : null;
+    return code === "stale" ? t.linksNotStopped : code === "call_changed" ? t.needsCallChanged : t.errorGeneric;
+  });
   const answered = Boolean(g.answerVia) && !PENDING_STATUSES.includes(g.status);
   const byTeam = answered && answerSource(g.answerVia) === "team";
   const setter = useQuery({
@@ -171,11 +176,10 @@ export function GuestMessages({
     ...replies.map((r) => ({ at: r.at, node: <ReplyLine key={r.id} r={r} from={t.replyFrom} /> })),
   ].sort((a, b) => b.at - a.at);
 
-  const clear = () =>
-    act.run(async () => {
-      await api(`/api/guests/${g.id}/needs-call/clear`, { method: "POST", body: {}, eventId: g.eventId });
-      onCleared();
-    });
+  const clear = async () =>
+    onClear(
+      await act.run(() => api(`/api/guests/${g.id}/needs-call/clear`, { method: "POST", body: { needsCallAt }, eventId: g.eventId })),
+    );
   const revoke = () =>
     act.run(async () =>
       onRevoked((await api<{ revoked: number }>(`/api/guests/${g.id}/answer-links/revoke`, { method: "POST", body: {} })).revoked),
@@ -191,7 +195,7 @@ export function GuestMessages({
   return (
     <div className="msgpanel">
       <div className="lbl">{t.history}</div>
-      {g.needsCall && (
+      {needsCallAt && (
         <div className="notice warn">
           <b>{t.needsCall}.</b> {t.needsCallHint}
           {!readOnly && can(role, "guest.update") && (

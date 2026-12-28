@@ -272,6 +272,7 @@ The proof scripts in `scripts/`, the verify driver and the workflows keep their 
 - `events.get("/:id")` and `guests.get("/events/:eventId/guests")`: the queries inside `Promise.all` are wrapped in `(async () => ...)()` so a query builder that throws while the array is built becomes a rejection Promise.all handles; without the wrapper the earlier, already started promise in the array rejects unhandled (seen in test/eventAccess.test.ts, where `db` is undefined).
 
 ### apps/api/src/routes/imports.ts
+- In `removable`, unary `+` keeps SQLite on the guest indexes for answer tokens and messages during a large undo.
 - `imports.post("/events/:eventId/import")`: the whole import is one D1 batch because D1 runs a batch as one transaction and counts it as one query whatever its length (developers.cloudflare.com/d1/platform/limits/).
 - `IMPORT_JOB_REFUSED` (routeHelpers.ts): the import job's row is written first with `created_at` set only while the plan stamp, the open event and the name keys still hold; otherwise `created_at` is null and SQLite's NOT NULL error fails the whole batch. Matching relies on SQLite's error text `NOT NULL constraint failed: import_job.created_at`.
 - `planImport`: the plan stamp is read before every other read of the plan, so nothing the plan uses is older than the stamp the write compares against.

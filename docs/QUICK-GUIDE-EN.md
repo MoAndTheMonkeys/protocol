@@ -33,7 +33,7 @@ The English twin of `QUICK-GUIDE-AR.md`, shorter. Words in quotes are the app's 
 
 - **"New event":** pick a "Kind of event", fill "Event name", "Date", "Venue", "Create the event".
 - **"Add a guest":** "Title", "Full name", "Position", "Organisation", "Phone", "Category", "Importance", then "Add the guest". On a duplicate warning, "It is a different person, add" only if it is.
-- **"Import from Excel":** "Download our template" if needed, drop a file, "Choose a file" or paste rows from Excel, "Sheet", "Match the columns", "Preview" ("New", "Duplicate", "Not valid"), import; "Undo the import" removes what it added and keeps the guests your team edited since.
+- **"Import from Excel":** "Download our template" if needed, drop a file, "Choose a file" or paste rows from Excel, "Sheet", "Match the columns", "Preview" ("New", "Duplicate", "Not valid"), import; "Undo the import" removes what it added and keeps the guests your team edited or invited since.
 - **"Copy a list from a past event":** "From which event?", "Those who confirmed" or "Everyone invited", then copy. Answers start again.
 - **Invitations:** in the list's ⋯ menu, "Select to invite", "Not invited yet" or "All", "Send an invitation", pick "Channel", "Kind of message", "Approved WhatsApp template", check the "Preview in your organisation's look", tick consent, send. For big sends: "Invitations", "New send" ("Message", "To whom?", "Sending": "Now" or "At a time I choose"); "Results"; "Remind those who did not answer". A guest's button reply changes their status by itself; unclear text shows "Needs a call".
 - **Report and export:** "Executive report", "Print or save as PDF"; in the list's ⋯ menu, "Export to Excel" with or without phone numbers (logged); "WhatsApp summary", "Copy the text".

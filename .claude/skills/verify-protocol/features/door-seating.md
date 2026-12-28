@@ -9,7 +9,7 @@ Event managers place confirmed guests in halls and zones on the board. On the da
 - `seat-capacity` over capacity with its confirm and red warning; gaps and "fill the gap".
 - `seat-live` live sync between two browsers; a placement while offline says so.
 - `door-list` the door list on a phone: search with and without a hamza, a guest with no seat yet.
-- `door-arrive` the «حضر» tick, a party in part (3 of 4, then 4 of 4), two door phones never count one person twice, the toast clear of the sheet.
+- `door-arrive` the «حضر» tick, a party in part (3 of 4, then 4 of 4), two door phones never count one person twice, the toast clear of the sheet. An offline undo shows the last count and lets staff retry after reconnecting.
 - `door-live` a seat a teammate gives shows at the door within a few seconds.
 - `door-window` door staff see nothing else, and nothing on another day.
 - `door-print` the print: pages counted, the "no seat yet" last page, no whole phone number anywhere.

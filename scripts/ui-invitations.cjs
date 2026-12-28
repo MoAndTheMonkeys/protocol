@@ -180,23 +180,25 @@ async function signIn(p, email, pw) {
       ],
     }),
   );
-  await api(
-    page,
-    "POST",
-    hookPath,
-    wrap({
-      messages: [
-        {
-          from: wa(G2),
-          id: `wamid.ui.${RUN}.2`,
-          timestamp: ts(),
-          type: "text",
-          text: { body: "هل يمكن أن يحضر معي ابني؟" },
-          context: { id: o2.result.providerMessageId },
-        },
-      ],
-    }),
-  );
+  const reply = (id, body) =>
+    api(
+      page,
+      "POST",
+      hookPath,
+      wrap({
+        messages: [
+          {
+            from: wa(G2),
+            id: `wamid.ui.${RUN}.${id}`,
+            timestamp: ts(),
+            type: "text",
+            text: { body },
+            context: { id: o2.result.providerMessageId },
+          },
+        ],
+      }),
+    );
+  await reply(2, "هل يمكن أن يحضر معي ابني؟");
   const tokenA = sentTo(G1)
     .components.find((c) => c.type === "body")
     .parameters[2].text.split("/a/")[1];
@@ -219,7 +221,25 @@ async function signIn(p, email, pw) {
   );
   await page.locator(".msgpanel").scrollIntoViewIfNeeded();
   await shot(page, "08-details-history");
-  await page.getByRole("button", { name: "تمت المتابعة" }).click();
+  const followUp = page.getByRole("button", { name: "تمت المتابعة" });
+  const later = "وأين المدخل؟";
+  await page.route(
+    "**/needs-call/clear",
+    async (route) => {
+      await reply("later", later);
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  await followUp.click();
+  await page.locator(".msgpanel").getByRole("alert").waitFor({ timeout: 10000 });
+  await page.locator(".msgpanel").getByText(later).waitFor({ timeout: 10000 });
+  check(
+    (await followUp.isVisible()) && !(await page.getByText("أزيلت علامة الاتصال").count()),
+    "details: the newer question still needs a call",
+  );
+  await shot(page, "08-later-reply");
+  await followUp.click();
   await page.getByText("أزيلت علامة الاتصال").waitFor({ timeout: 10000 });
   await page.waitForTimeout(5000);
   check((await page.locator("li.guest .flag").count()) === 0, "details: «تمت المتابعة» clears the flag");

@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { and, desc, eq, isNotNull } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import * as s from "@protocol/db";
 import {
   answersOpen,
@@ -21,11 +21,12 @@ import { connectionOf, fakeAllowed, senderFor, whatsappOf, type Connection } fro
 import { platformConfig, platformHeld, platformOrgOf } from "../channels/platform.ts";
 import { platformUsed } from "../invitations/platform.ts";
 import { MAX_GUESTS, sendLater, sendNow, sendsOf, type SendSpec } from "../invitations/sends.ts";
+import { clearCallMark } from "../callMark.ts";
 import { brandOfOrg } from "../mail.ts";
 import { randomToken, seal, sha256Hex } from "../secrets.ts";
 import { messagesOf } from "../invitations/messagesRead.ts";
 import { stopLinks } from "../invitations/oldLinks.ts";
-import { jsonBody } from "./routeHelpers.ts";
+import { jsonBody, versionIn } from "./routeHelpers.ts";
 
 export const invitations = new Hono<AppEnv>();
 
@@ -348,17 +349,19 @@ invitations.post("/guests/:id/needs-call/clear", allow("guest.update"), async (c
     .where(and(eq(s.guest.id, c.req.param("id")), eq(s.guest.orgId, orgId)));
   if (!cur || !inReach(c.var, cur.eventId)) return c.json({ error: "not_found" }, 404);
   await requireWritable(db, orgId, cur.eventId);
+  const seen = versionIn((await jsonBody(c)).needsCallAt);
+  if (seen === null) return c.json({ error: "call_required" }, 400);
   const written = await landOnEvent(db, orgId, cur.eventId, [
     db
       .update(s.guest)
-      .set({ needsCallAt: null, updatedAt: Date.now() })
+      .set(clearCallMark(Date.now()))
       .where(
-        and(eq(s.guest.id, c.req.param("id")), eq(s.guest.orgId, orgId), eq(s.guest.eventId, cur.eventId), isNotNull(s.guest.needsCallAt)),
+        and(eq(s.guest.id, c.req.param("id")), eq(s.guest.orgId, orgId), eq(s.guest.eventId, cur.eventId), eq(s.guest.needsCallAt, seen)),
       )
       .returning({ id: s.guest.id }),
   ]);
   const [[g]] = written as [{ id: string }[]];
-  return g ? c.json({ ok: true }) : c.json({ error: "not_found" }, 404);
+  return g ? c.json({ ok: true }) : c.json({ error: "call_changed" }, 409);
 });
 
 invitations.get("/check/outbox", allow("channel.manage"), async (c) => {

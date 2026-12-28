@@ -452,7 +452,17 @@ imports.post("/imports/:id/undo", allow("guest.import"), async (c) => {
   const t = Date.now();
   const claim = newId();
   const mine = exists(s.activity, eq(s.activity.id, claim));
-  const removable = and(eq(s.guest.importJobId, job.id), eq(s.guest.orgId, orgId), isNull(s.guest.deletedAt), eq(s.guest.version, 1));
+  const removable = and(
+    eq(s.guest.importJobId, job.id),
+    eq(s.guest.orgId, orgId),
+    eq(s.guest.eventId, job.eventId),
+    isNull(s.guest.deletedAt),
+    eq(s.guest.version, 1),
+    sql`not exists (select 1 from answer_token a where a.org_id = ${orgId} and +a.event_id = ${job.eventId}
+      and a.guest_id = guest.id and a.revoked_at is null)`,
+    sql`not exists (select 1 from message m where +m.org_id = ${orgId} and m.event_id = ${job.eventId}
+      and m.guest_id = guest.id and m.direction = 'out' and m.state <> 'failed')`,
+  );
   const used = readDetailRecord(job.summary).used;
   const [, claimed, removed, kept, off, event] = await db.batch([
     insertIf(

@@ -63,10 +63,11 @@ const drawMessages = (readOnly: boolean, oldLink = false) =>
         replies={[]}
         stopped={false}
         oldLink={oldLink}
+        needsCallAt={1700}
         role="admin"
         readOnly={readOnly}
         onSend={() => undefined}
-        onCleared={() => undefined}
+        onClear={() => undefined}
         onRevoked={() => undefined}
         onOldLinkStopped={async () => undefined}
       />

@@ -18,7 +18,7 @@ It builds the app, fills it with an invented event and 180 invented guests, and 
 | Step | What happens |
 |---|---|
 | **Set up** | Your name, logo and two colours; your words for each answer; the kinds of event you run, each with its own sessions, guest categories and details |
-| **Bring guests in** | An Excel or CSV sheet, rows pasted from Excel, a list copied from a past event, or by hand. You see new, repeated and unusable rows before anything is saved, and an import can be undone: guests edited since then stay |
+| **Bring guests in** | An Excel or CSV sheet, rows pasted from Excel, a list copied from a past event, or by hand. You see new, repeated and unusable rows before anything is saved, and an import can be undone: guests edited or invited since then stay |
 | **Invite** | By email, by WhatsApp, or as a sheet for an outside SMS sender. Reminders and event-day details can go by themselves, with quiet hours, daily limits and a pause |
 | **Follow the answers** | A guest answers from a personal link or a WhatsApp button. The team sees it within seconds. A free-text reply is marked for a call, never guessed. If you correct a number or an email after sending, one button stops the old link and sends a new one |
 | **Work the list** | Search in Arabic or English spelling, filter by answer, category, session or importance, change a guest and it saves itself |

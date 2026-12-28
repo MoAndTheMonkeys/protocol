@@ -294,6 +294,7 @@ export const seatingEn: typeof seatingAr = {
   doorChange: (name) => `Change ${name}'s arrival`,
   doorAdmitted: (name, seats, of) => (seats < of ? `${name} is in: ${seats} of ${of}` : `${name} is in`),
   doorUndone: (name) => `${name}: arrival taken back`,
+  doorUndoUnknown: (name, count) => `Could not confirm undo for ${name}. Last check-in count: ${count}.`,
   doorStale: "A teammate changed this arrival a moment ago, so your tap was not saved. The row shows the current count.",
   doorStaleAgain: "Let yours in",
   doorInOf: (a, b) => (a < b ? `${a} of ${b} in` : "In"),

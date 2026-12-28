@@ -296,6 +296,7 @@ export const seatingAr = {
   doorChange: (name: string) => `غير حضور ${name}`,
   doorAdmitted: (name: string, seats: number, of: number) => (seats < of ? `حضر ${name}: ${seats} من ${of}` : `حضر ${name}`),
   doorUndone: (name: string) => `ألغي حضور ${name}`,
+  doorUndoUnknown: (name: string, count: number) => `لم نتأكد من التراجع عن تسجيل ${name}. آخر عدد مسجل للحضور: ${count}.`,
   doorStale: "غير زميل هذا الحضور قبل قليل، فلم يحفظ تسجيلك. الصف يعرض العدد الحالي.",
   doorStaleAgain: "سجل من معك",
   doorInOf: (a: number, b: number) => (a < b ? `حضر ${a} من ${b}` : "حضر"),

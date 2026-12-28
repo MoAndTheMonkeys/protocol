@@ -2,6 +2,7 @@ import { and, eq, isNull, sql, type SQL } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import * as s from "@protocol/db";
 import { HANDED_OFF, OUTSIDE_CHANNEL, PREPARED } from "@protocol/domain";
+import { newCallMark } from "../../callMark.ts";
 import { type DB } from "../../context.ts";
 import { chunks } from "../../invitations/plan.ts";
 import { insertFrom, sqlId } from "../../writes.ts";
@@ -95,7 +96,7 @@ export function flagWrites(db: DB, sc: SaveScope, rows: { id: string; reason: st
           importId,
           guestId: sql`${s.guest.id}`,
           kind: "needs_call",
-          flaggedAt: t,
+          flaggedAt: newCallMark(t),
           createdAt: t,
         },
         rowsWithGuest(json, guard),
@@ -117,7 +118,11 @@ export function flagWrites(db: DB, sc: SaveScope, rows: { id: string; reason: st
         },
         rowsWithGuest(json, guard),
       ),
-      db.update(s.guest).set({ needsCallAt: t, updatedAt: t }).from(jsonRows(json)).where(guard),
+      db
+        .update(s.guest)
+        .set({ needsCallAt: newCallMark(t), updatedAt: t })
+        .from(jsonRows(json))
+        .where(guard),
     ];
   });
 }

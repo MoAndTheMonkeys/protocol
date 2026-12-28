@@ -9,11 +9,15 @@
 .sx-doorhead .sx-pickers {
   flex: 1;
 }
-.sx-doorsearch {
+.sx-doorsearch,
+.sx-doorsearch + .notice.err {
   position: sticky;
   top: 72px;
   z-index: 10;
   margin-top: 8px;
+}
+.sx-doorsearch + .notice.err {
+  top: calc(80px + var(--size-tap));
 }
 .sx-doorsearch button {
   width: var(--size-tap-min);

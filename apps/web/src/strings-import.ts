@@ -41,9 +41,9 @@ export const importAr = {
   importSkipped: (n: number) => `صفوف تم تخطيها: ${countAr(n, forms.row)}.`,
   importUndo: "التراجع عن الاستيراد",
   importUndone: (n: number, kept: number) =>
-    `أزيل ${countAr(n, forms.guest)}.${kept ? ` عدد من أبقيناهم بسبب تعديلات الفريق: ${countAr(kept, forms.guest)}.` : ""}`,
+    `${n ? `أزيل ${countAr(n, forms.guest)}` : "لم يُزل أي ضيف"}.${kept ? ` بقي في القائمة ${countAr(kept, forms.guest)} ممن عدلت بياناتهم أو صدرت لهم دعوات بعد الاستيراد.` : ""}`,
   importUndoFailed: "لم يتم التراجع. حاول مرة أخرى.",
-  importAlreadyUndone: "تم التراجع عن هذا الاستيراد.",
+  importAlreadyUndone: "تم التراجع عن هذا الاستيراد. ويبقى في القائمة من عدلت بياناته أو صدرت له دعوة بعده.",
   change: {
     title_split: "فصل اللقب عن الاسم",
     phone_cleaned: "توحيد صيغة الجوال",

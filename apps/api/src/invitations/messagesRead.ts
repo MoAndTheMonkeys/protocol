@@ -150,7 +150,7 @@ export async function messagesOf(env: Env, db: DB, orgId: string, eventId: strin
       linkStopped: linkStoppedAt !== null,
     })),
     replies,
-    needsCall: guests.filter((g) => g.needsCallAt !== null).map((g) => g.id),
+    needsCall: Object.fromEntries(guests.flatMap((g) => (g.needsCallAt === null ? [] : [[g.id, g.needsCallAt]]))),
     oldLinks: [...oldLinks],
     doNotMessage: contacts.filter(onStopList).map((k) => k.id),
   };

@@ -3,7 +3,9 @@ import { imports } from "../src/routes/imports.ts";
 import { guests } from "../src/routes/guests.ts";
 import { library } from "../src/routes/library.ts";
 import { people } from "../src/routes/people.ts";
+import { publicRoutes } from "../src/routes/public.ts";
 import { sender } from "../src/routes/sender.ts";
+import { sha256Hex } from "../src/secrets.ts";
 import { migratedDb, type Ran, type RawDb } from "./standInD1.ts";
 import { adminApp, SHEET_ADMIN, sheetCaller } from "./adminApp.ts";
 
@@ -21,6 +23,7 @@ function setup(ran?: Ran[]) {
   app.route("/api", library);
   app.route("/api", people);
   app.route("/api", sender);
+  app.route("/api", publicRoutes);
   const call = sheetCaller(app, "local-import-test-binding");
   return { raw, db, call, hooks };
 }
@@ -171,6 +174,26 @@ describe("import review and recovery", () => {
     expect((await call("POST", `/api/imports/${saved.data.jobId}/undo`, {})).data.removed).toBe(1);
     expect((await call("GET", report)).data.report.undoneAt).toEqual(expect.any(Number));
     expect(count(raw, "SELECT count(*) AS n FROM guest WHERE deleted_at IS NULL")).toBe(0);
+  });
+
+  it("an undo keeps every guest whose invitation is out or on its way by the time it writes, and their link still opens", async () => {
+    const { call, raw, hooks } = setup();
+    const invited = ["open link", "prepared", "queued", "sending", "sent"];
+    const rows = [...invited, "failed", "stopped link", "not invited"].map((name) => row(name));
+    const saved = await call("POST", path, { rows });
+    const link = "invented-link-of-one-guest";
+    const hash = await sha256Hex(link);
+    hooks.beforeBatch = () =>
+      raw.exec(`INSERT INTO message (id, org_id, event_id, guest_id, channel, kind, state)
+          SELECT id, org_id, event_id, id, 'whatsapp', 'invitation', name FROM guest
+          WHERE name IN ('prepared', 'queued', 'sending', 'sent', 'failed');
+        INSERT INTO answer_token (id, org_id, event_id, guest_id, token_hash, revoked_at)
+          SELECT id, org_id, event_id, id, iif(name = 'open link', '${hash}', name), iif(name = 'open link', NULL, 1) FROM guest
+          WHERE name IN ('open link', 'stopped link')`);
+    expect((await call("POST", `/api/imports/${saved.data.jobId}/undo`, {})).data).toMatchObject({ removed: 3, kept: 5 });
+    const left = raw.prepare("SELECT name FROM guest WHERE deleted_at IS NULL ORDER BY name").all();
+    expect(left.map((g) => g.name)).toEqual(invited);
+    expect((await call("GET", `/api/answer/${link}`)).status).toBe(200);
   });
 
   it("recovers the exact lost reply, even after another import, and replays concurrent submissions once", async () => {

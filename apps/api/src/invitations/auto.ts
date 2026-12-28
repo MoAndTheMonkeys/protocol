@@ -23,6 +23,7 @@ import {
   type AutoMessage,
   type AutoRule,
 } from "@protocol/domain";
+import { newCallMark } from "../callMark.ts";
 import type { DB } from "../context.ts";
 import { runsOnLoopback, type Env } from "../env.ts";
 import { newId } from "../ids.ts";
@@ -338,7 +339,7 @@ async function executePlan(
         ),
         db
           .update(s.guest)
-          .set({ needsCallAt: t, updatedAt: t })
+          .set({ needsCallAt: newCallMark(t), updatedAt: t })
           .where(and(eq(s.guest.id, g.id), eq(s.guest.orgId, orgId), eq(s.guest.eventId, eventId), isNull(s.guest.deletedAt), mine)),
       );
     }
