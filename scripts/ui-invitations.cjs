@@ -233,8 +233,11 @@ async function signIn(p, email, pw) {
   );
   await followUp.click();
   await page.locator(".msgpanel").getByRole("alert").waitFor({ timeout: 10000 });
-  await page.getByText(later, { exact: false }).first().waitFor({ timeout: 10000 });
-  check(await followUp.isVisible(), "details: the newer question still needs a call");
+  await page.locator(".msgpanel").getByText(later).waitFor({ timeout: 10000 });
+  check(
+    (await followUp.isVisible()) && !(await page.getByText("أزيلت علامة الاتصال").count()),
+    "details: the newer question still needs a call",
+  );
   await shot(page, "08-later-reply");
   await followUp.click();
   await page.getByText("أزيلت علامة الاتصال").waitFor({ timeout: 10000 });

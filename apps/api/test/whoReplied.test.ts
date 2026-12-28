@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import * as s from "@protocol/db";
 import { buttonId, type HookEvent } from "@protocol/domain";
 import { processPlatformHook } from "../src/invitations/platform.ts";
@@ -44,8 +44,8 @@ async function guestInvitedByWhatsApp() {
     processHook(f.db, "o1", [
       { kind: "button", from: FROM, payload: buttonId(answer, ref), text: answer, providerId: "wamid.b", contextId: null, at: NOW },
     ] as HookEvent[]);
-  const write = (text: string) =>
-    processHook(f.db, "o1", [{ kind: "text", from: FROM, text, providerId: "wamid.t", contextId: null, at: NOW }] as HookEvent[]);
+  const write = (text: string, providerId = "wamid.t") =>
+    processHook(f.db, "o1", [{ kind: "text", from: FROM, text, providerId, contextId: null, at: NOW }] as HookEvent[]);
   const replies = async () => (await f.ask<{ replies: Reply[] }>("GET", "/events/e1/messages")).body.replies;
   return { ...f, guest, stopTheLink, justBefore, press, write, replies };
 }
@@ -114,7 +114,7 @@ describe("whose reply a free text is", () => {
     }
     await f.write("كيف أصل؟");
     expect(await f.replies()).toMatchObject([{ guestId: "g1" }]);
-    expect(f.guest("g1").needsCallAt).toBe(NOW);
+    expect(f.guest("g1").needsCallAt).not.toBeNull();
     expect([f.guest("g8").needsCallAt, f.guest("g9").needsCallAt]).toEqual([null, null]);
   });
 
@@ -194,4 +194,25 @@ it("the rules ask for no call about a guest who answers meanwhile", async () => 
   expect(f.raw.prepare("SELECT status FROM guest WHERE id = 'g3'").get()).toEqual({ status: "confirmed" });
   expect(flagged()).toBe(0);
   expect(f.count("auto_mark WHERE guest_id = 'g3'")).toBe(0);
+});
+
+afterEach(() => void vi.restoreAllMocks());
+
+it("only the call shown with the reply can be cleared, even for two replies in one second", async () => {
+  vi.spyOn(Date, "now").mockReturnValue(NOW);
+  const f = await guestInvitedByWhatsApp();
+  const shown = async () => (await f.ask<{ needsCall: Record<string, number> }>("GET", "/events/e1/messages")).body.needsCall.g1;
+  const clear = (needsCallAt?: number) => f.ask("POST", "/guests/g1/needs-call/clear", { needsCallAt });
+  await f.write("كيف أصل؟");
+  const first = await shown();
+  await f.write("ومتى يبدأ؟", "wamid.t2");
+  const second = await shown();
+  expect((await clear()).status).toBe(400);
+  expect((await clear(first)).status).toBe(409);
+  expect(await shown()).toBe(second);
+  expect((await clear(second)).status).toBe(200);
+  expect(await shown()).toBeUndefined();
+  await f.write("هل من موقف؟", "wamid.t3");
+  expect((await clear(second)).status).toBe(409);
+  expect(await shown()).toBeDefined();
 });

@@ -211,4 +211,16 @@ describe("the set-based save keeps its guarantees", () => {
     expect(count(raw, "SELECT count(*) AS n FROM guest WHERE status = 'not_called' AND version = 3")).toBe(2250);
     expect((await call("GET", `${answers}?jobId=${body.jobId}`)).data.report.undoneAt).toEqual(expect.any(Number));
   });
+
+  it("a call the sheet asks for is not the one a host just cleared, and Undo still lifts it", async () => {
+    const { raw, call } = event(1);
+    const body = await previewed(call, sheetOf(1, 1));
+    const cleared = Date.now();
+    vi.spyOn(Date, "now").mockReturnValue(cleared);
+    raw.exec(`UPDATE guest SET updated_at = ${cleared}`);
+    expect(await call("POST", answers, body)).toMatchObject({ status: 201, data: { flagged: 1 } });
+    expect(count(raw, `SELECT count(*) AS n FROM guest WHERE needs_call_at > ${cleared}`)).toBe(1);
+    expect(await call("POST", `${answers}/${body.jobId}/undo`, {})).toMatchObject({ status: 200, data: { unflagged: 1 } });
+    vi.restoreAllMocks();
+  });
 });
