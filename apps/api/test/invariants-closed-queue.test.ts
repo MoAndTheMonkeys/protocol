@@ -89,7 +89,7 @@ describe("a WhatsApp reply on an open event", () => {
       at: NOW,
     } as HookEvent;
     expect((await processHook(f.db, "o1", [reply])).replies).toBe(1);
-    expect(f.raw.prepare("SELECT needs_call_at AS at FROM guest WHERE id = 'g1'").get()).toEqual({ at: NOW });
+    expect(f.count("guest WHERE id = 'g1' AND needs_call_at IS NOT NULL")).toBe(1);
   });
 });
 

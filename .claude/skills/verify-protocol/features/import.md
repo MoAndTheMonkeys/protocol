@@ -7,7 +7,7 @@ A person picks or drops an Excel or CSV file, or pastes rows copied from Excel, 
 - `import-map` the columns: only the unsure ones ask, the matched ones are one tap away; fixed fields, a column named on the spot as a new detail, a library detail, the limits.
 - `import-preview` the rows that need a look come first, duplicate marks, filter chips, rows the server skips and why, the preview drawn 200 rows at a time.
 - `import-files` CSV encodings (UTF-8, Windows-1256, UTF-16), a broken file, another file picked mid-read, a dropped file, pasted rows ("a table is pasted and a file is dropped" in `ui-import.cjs`).
-- `import-commit-undo` the import, a lost reply found again by its job id, the same file twice, undo.
+- `import-commit-undo` the import, a lost reply found again by its job id, the same file twice, undo. The API test in `imports.test.ts` checks that issued links still open and pending invitations keep their guests.
 - `import-ai` reading with AI (the fake model): the switch, the layout, the tidy preview with accept and reject, cancel, the fallback lines, the monthly cap.
 - `import-big` 3,000 rows: import, copy to another event, undo; the screens' timings.
 - `import-closed` a closed event blocks import and keeps the draft.

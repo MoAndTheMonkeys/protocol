@@ -12,9 +12,10 @@ import {
   type MessageState,
   type ReplyMeaning,
 } from "@protocol/domain";
+import { newCallMark } from "../callMark.ts";
 import type { DB } from "../context.ts";
 import { newId } from "../ids.ts";
-import { eventTakesWrites } from "../writes.ts";
+import { eventTakesWrites, exists } from "../writes.ts";
 import { applyAnswer, messageStillSpeaks } from "./answers.ts";
 import type { MessageRow } from "./rows.ts";
 import { stopAll } from "./stopList.ts";
@@ -147,6 +148,7 @@ export async function processHook(db: DB, orgId: string, events: HookEvent[]): P
           .where(and(eq(s.guest.id, target.guestId), eq(s.guest.orgId, orgId)))
       : [];
     const guest = g && g.deletedAt === null ? g : null;
+    let toCall: typeof guest = null;
     if (meaning === "stop" && (isButton || ev.kind === "text")) {
       const source = isButton ? "whatsapp_button" : "whatsapp_text";
       await stopAll(db, orgId, { phone: from, email: null }, source, null, "whatsapp");
@@ -157,17 +159,13 @@ export async function processHook(db: DB, orgId: string, events: HookEvent[]): P
         isButton && sameSender && guest && (meaning === "attend" || meaning === "decline")
           ? (await applyAnswer(db, { orgId, guestId: guest.id, answer: meaning, via: "whatsapp", messageId: target!.id, from: from! })).ok
           : false;
-      if (!answered && guest) {
-        await db
-          .update(s.guest)
-          .set({ needsCallAt: ev.at, updatedAt: Date.now() })
-          .where(and(eq(s.guest.id, guest.id), eq(s.guest.orgId, orgId), eventTakesWrites(orgId, sql`${s.guest.eventId}`), stillSpeaks));
-      }
+      if (!answered) toCall = guest;
     }
-    const [fresh] = await db
+    const id = newId();
+    const reply = db
       .insert(s.message)
       .values({
-        id: newId(),
+        id,
         orgId,
         eventId: replyTo?.eventId ?? null,
         guestId: target?.guestId ? sql`(select ${target.guestId} where ${stillSpeaks})` : null,
@@ -183,7 +181,22 @@ export async function processHook(db: DB, orgId: string, events: HookEvent[]): P
       })
       .onConflictDoNothing()
       .returning({ id: s.message.id });
-    if (fresh) replies++;
+    const now = Date.now();
+    const call =
+      toCall &&
+      db
+        .update(s.guest)
+        .set({ needsCallAt: newCallMark(now), updatedAt: now })
+        .where(
+          and(
+            eq(s.guest.id, toCall.id),
+            eq(s.guest.orgId, orgId),
+            eventTakesWrites(orgId, sql`${s.guest.eventId}`),
+            exists(s.message, and(eq(s.message.id, id), eq(s.message.orgId, orgId), eq(s.message.guestId, toCall.id))),
+          ),
+        );
+    const [fresh] = await db.batch(call ? [reply, call] : [reply]);
+    if (fresh.length) replies++;
   }
   return { statuses, replies };
 }

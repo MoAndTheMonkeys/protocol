@@ -7,7 +7,7 @@ The team sends an invitation by WhatsApp or email from the guest list or the Inv
 - `inv-channels` channel settings: the fake sender, the email sender name.
 - `inv-send` a send from the guest list (select, the sheet, the consent box) and from the Invitations page; results on the rows.
 - `inv-schedule` a send at a set time, cancelling it, the cron sending it.
-- `inv-replies` replies arriving: read, answered, free text that needs a call, a failure; a guest's message history.
+- `inv-replies` replies arriving: read, answered, free text that needs a call, a failure; a guest's message history. When a second question arrives during follow-up, the new call mark stays until the host clears it.
 - `inv-answer-page` the guest's page in Arabic and English: attend with fewer seats, change, decline, stop messages, a bad link, a closed event, the seat limit from the team's allotment.
 - `inv-reminders` reminders and the email fallback.
 - `inv-auto` the automatic card: each rule's switch and settings, the next sends, what is held back and why, the log, quiet hours; a save made before a teammate's change is refused and the card shows the teammate's rules.

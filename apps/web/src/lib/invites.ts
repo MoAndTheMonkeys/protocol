@@ -71,7 +71,7 @@ export type Messages = {
   version?: string;
   messages: MessageView[];
   replies: Reply[];
-  needsCall: string[];
+  needsCall: Record<string, number>;
   doNotMessage: string[];
   oldLinks: string[];
 };

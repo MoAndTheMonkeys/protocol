@@ -89,11 +89,12 @@ export function GuestList({ eventId, role }: { eventId: string; role: Role }) {
             replies={msgs.repliesByGuest.get(open.id) ?? []}
             stopped={stopped.has(open.id)}
             oldLink={msgs.oldLinks.has(open.id)}
+            needsCallAt={msgs.query.data?.needsCall[open.id]}
             role={role}
             readOnly={readOnly}
             onSend={() => setSendingTo([open.id])}
-            onCleared={() => {
-              say({ text: t.needsCallCleared });
+            onClear={(cleared) => {
+              if (cleared) say({ text: t.needsCallCleared });
               void sync.refresh();
               void msgs.query.refetch();
             }}

@@ -68,7 +68,7 @@ const WRITES_ON_A_GUEST_LIST: readonly Write[] = [
   },
   { name: "tick an arrival", method: "POST", path: "/events/e1/arrivals", body: { sessionId: "s1", guestId: "g1", version: 0, seats: 1 } },
   { name: "tick the sending consent", method: "POST", path: "/events/e1/consent", body: { accepted: true } },
-  { name: "clear a needs-call flag", method: "POST", path: "/guests/g3/needs-call/clear", body: {} },
+  { name: "clear a needs-call flag", method: "POST", path: "/guests/g3/needs-call/clear", body: { needsCallAt: T } },
   {
     name: "turn automatic invitations on",
     method: "PUT",

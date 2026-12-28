@@ -533,7 +533,10 @@ check(
 const rev = await admin.call("POST", `/api/guests/${A.id}/answer-links/revoke`, {});
 check(rev.status === 200 && rev.data?.revoked >= 1, "admin: revoke a guest's answer links");
 check((await anon.call("GET", `/api/answer/${tokenA}`)).status === 404, "a revoked link is not found");
-check((await coord.call("POST", `/api/guests/${A.id}/needs-call/clear`, {})).status === 200, "coordinator: clear the needs-a-caller flag");
+const clearCall = (needsCallAt) => coord.call("POST", `/api/guests/${A.id}/needs-call/clear`, { needsCallAt });
+const callOfA = (await messages()).needsCall[A.id];
+check((await clearCall(callOfA - 1)).data?.error === "call_changed", "coordinator: an older mark does not clear the needs-a-caller flag");
+check((await clearCall(callOfA)).status === 200, "coordinator: clear the needs-a-caller flag");
 check((await client.call("POST", `/api/guests/${F.id}/needs-call/clear`, {})).status === 403, "client: may not clear it");
 const codes = [];
 const junk = "r".repeat(30) + RUN;

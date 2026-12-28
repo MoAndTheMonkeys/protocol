@@ -352,13 +352,13 @@ await sql(`INSERT INTO message (id, org_id, event_id, guest_id, direction, chann
   r = await managerN.call("POST", `/api/guests/${G1.id}/answer-links/revoke`);
   check(r.status === 200, "route invitations: revoke the answer links of an assigned event's guest", brief(r));
   await sql(`UPDATE guest SET needs_call_at = ${now} WHERE id IN ('${G1.id}', '${G2.id}');`);
-  r = await managerN.call("POST", `/api/guests/${G2.id}/needs-call/clear`);
+  r = await managerN.call("POST", `/api/guests/${G2.id}/needs-call/clear`, { needsCallAt: now });
   check(
     notFound(r) && (await one(`SELECT needs_call_at FROM guest WHERE id = '${G2.id}'`)) !== null,
     "route messages: clear another event's guest's flag answers 404 and keeps it",
     brief(r),
   );
-  r = await managerN.call("POST", `/api/guests/${G1.id}/needs-call/clear`);
+  r = await managerN.call("POST", `/api/guests/${G1.id}/needs-call/clear`, { needsCallAt: now });
   check(r.status === 200, "route messages: clear the flag on an assigned event's guest", brief(r));
 
   r = await managerN.call("POST", `/api/imports/${J2}/undo`);

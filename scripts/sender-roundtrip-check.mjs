@@ -408,7 +408,7 @@ check(
   );
   const team = await coord.call("GET", `/api/events/${E1}/messages`);
   check(
-    [G.g4.id, G.g5.id].every((id) => team.data?.needsCall?.includes(id)),
+    [G.g4.id, G.g5.id].every((id) => team.data?.needsCall?.[id]),
     "the call list shows the two flagged guests",
   );
 }
