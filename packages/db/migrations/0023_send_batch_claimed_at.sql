@@ -1,0 +1,1 @@
+ALTER TABLE `send_batch` ADD `claimed_at` integer;

@@ -1,0 +1,27 @@
+.sx-crop {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 12px auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;
+  touch-action: none;
+  cursor: grab;
+}
+.sx-crop img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.sx-cropring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35);
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}

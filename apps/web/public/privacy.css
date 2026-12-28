@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  background: #f5f6f8;
+  color: #1f2937;
+  font:
+    16px/1.8 "IBM Plex Sans Arabic",
+    Tahoma,
+    Arial,
+    sans-serif;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+h1 {
+  font-size: 26px;
+  margin: 0 0 4px;
+  color: #1e3055;
+}
+h2 {
+  font-size: 19px;
+  margin: 28px 0 6px;
+  color: #1e3055;
+}
+section.en {
+  direction: ltr;
+  text-align: left;
+  border-top: 1px solid #d1d5db;
+  margin-top: 48px;
+  padding-top: 24px;
+}
+.meta {
+  color: #6b7280;
+  font-size: 14px;
+}
+a {
+  color: #1e3055;
+}
+ul {
+  padding-inline-start: 22px;
+}

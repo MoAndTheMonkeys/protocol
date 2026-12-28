@@ -1,0 +1,72 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "protocol",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "guests.example.com", "custom_domain": true }],
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "BETTER_AUTH_URL": "https://guests.example.com",
+    "ENVIRONMENT": "production",
+    "MAIL_FROM": "no-reply@guests.example.com",
+    "MAIL_REPLY_TO": "team@example.com",
+    "SUPPORT_INBOX": "team@example.com",
+  },
+  "queues": {
+    "producers": [{ "binding": "SEND_QUEUE", "queue": "protocol-send" }],
+    "consumers": [{ "queue": "protocol-send", "max_batch_size": 10, "max_batch_timeout": 2, "max_retries": 10 }],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "protocol",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "../../packages/db/migrations",
+    },
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "protocol-files" }],
+  "env": {
+    "staging": {
+      "name": "protocol-staging",
+      "routes": [{ "pattern": "staging-guests.example.com", "custom_domain": true }],
+      "assets": {
+        "directory": "../web/dist",
+        "binding": "ASSETS",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": ["/api/*", "/robots.txt"],
+      },
+      "triggers": { "crons": ["*/5 * * * *"] },
+      "vars": {
+        "BETTER_AUTH_URL": "https://staging-guests.example.com",
+        "ENVIRONMENT": "staging",
+        "MAIL_FROM": "no-reply@guests.example.com",
+        "MAIL_REPLY_TO": "team@example.com",
+        "SUPPORT_INBOX": "team@example.com",
+        "GUEST_MAIL_ONLY_TO": "test+*@example.com",
+      },
+      "queues": {
+        "producers": [{ "binding": "SEND_QUEUE", "queue": "protocol-staging-send" }],
+        "consumers": [{ "queue": "protocol-staging-send", "max_batch_size": 10, "max_batch_timeout": 2, "max_retries": 10 }],
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "protocol-staging",
+          "database_id": "00000000-0000-0000-0000-000000000002",
+          "migrations_dir": "../../packages/db/migrations",
+        },
+      ],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "protocol-staging-files" }],
+    },
+  },
+}

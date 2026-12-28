@@ -1,0 +1,31 @@
+{
+  "name": "@protocol/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --env-file local.env",
+    "deploy": "wrangler deploy --config wrangler.deploy.jsonc",
+    "migrate:local": "wrangler d1 migrations apply DB --local",
+    "migrate:remote": "wrangler d1 migrations apply DB --remote --config wrangler.deploy.jsonc",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@better-auth/drizzle-adapter": "1.7.29",
+    "@protocol/db": "workspace:*",
+    "@protocol/domain": "workspace:*",
+    "@sentry/cloudflare": "11.23.0",
+    "better-auth": "1.7.29",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.26"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261203.1",
+    "fast-check": "4.11.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.171.0"
+  }
+}

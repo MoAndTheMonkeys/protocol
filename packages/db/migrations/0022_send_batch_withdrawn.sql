@@ -1,0 +1,1 @@
+ALTER TABLE `send_batch` ADD `withdrawn` integer DEFAULT 0 NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE `branding` ADD `assistant_cap_micros` integer;

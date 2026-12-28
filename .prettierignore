@@ -1,0 +1,6 @@
+# Formatted: the product's code and the proof scripts. Left alone: generated files.
+pnpm-lock.yaml
+**/dist/
+evidence/
+packages/db/migrations/
+**/.wrangler/

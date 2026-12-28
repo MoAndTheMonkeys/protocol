@@ -1,0 +1,153 @@
+.auth.split {
+  place-items: stretch;
+  align-content: stretch;
+  padding: 0;
+  background: var(--color-surface);
+}
+.auth-brand {
+  display: none;
+}
+.auth-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: max(24px, env(safe-area-inset-top)) 24px calc(8px + env(safe-area-inset-bottom));
+}
+.auth-box {
+  width: min(380px, 100%);
+}
+.auth-box > img {
+  display: block;
+  height: 56px;
+  max-width: 180px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.auth-box > .sub {
+  margin-bottom: 24px;
+}
+.auth-box .btn.block {
+  margin-top: 16px;
+}
+.auth-turns {
+  display: grid;
+  justify-items: start;
+  margin-top: 8px;
+}
+.auth .otp {
+  font-size: 24px;
+  letter-spacing: 8px;
+  text-align: center;
+}
+.auth .auth-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.auth .auth-foot a {
+  color: inherit;
+}
+.auth .auth-foot .link {
+  font-size: 13px;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-subtle);
+}
+.qr {
+  display: grid;
+  place-items: center;
+  margin: 12px 0;
+}
+.qr img {
+  width: 200px;
+  height: 200px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: #fff;
+  padding: 6px;
+}
+.secret {
+  display: block;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  font-size: 15px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.codes {
+  list-style: none;
+  margin: 8px 0;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+@media (min-width: 900px) {
+  .auth.split {
+    grid-template-columns: 6fr 5fr;
+  }
+  .auth-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 64px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .auth-hall {
+    width: 100%;
+    max-width: 640px;
+    fill: color-mix(in srgb, var(--color-on-primary) 26%, transparent);
+  }
+  .auth-hall .yours {
+    fill: var(--color-secondary);
+  }
+  .auth-brand p {
+    margin: 40px 0 0;
+    font-size: 40px;
+    line-height: 56px;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .auth-brand small {
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 28px;
+    opacity: 0.85;
+  }
+  .auth-main {
+    justify-content: center;
+  }
+  .auth-box {
+    margin-block: auto;
+  }
+  .auth .auth-foot {
+    margin-top: 0;
+  }
+}

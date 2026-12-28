@@ -1,0 +1,76 @@
+import { GUEST_NAME_LIMIT } from "@protocol/domain";
+import type { importAr } from "./strings-import.ts";
+
+const plural = (n: number, one: string, many: string) => (n === 1 ? `1 ${one}` : `${n} ${many}`);
+
+export const importEn: typeof importAr = {
+  importTitle: "Import a list from Excel",
+  importSub: "We match the columns for you, and you check the rows before saving.",
+  chooseFile: "Choose a file",
+  otherFile: "Another file",
+  dropHint: "An Excel or CSV file.",
+  dropHintDesk: "Or drop it anywhere on the page, or paste rows copied from Excel.",
+  dropHere: "Drop the file here",
+  pasteRows: "Paste from Excel",
+  pastedName: "Pasted table",
+  pasteNothing: "What you copied holds no table. Copy the rows from Excel with their header row and paste them here, or choose a file.",
+  template: "Download our template",
+  sheet: "Sheet",
+  mappingTitle: "Match the columns",
+  columnsMatched: (n) => (n === 0 ? "No column was recognised" : `${plural(n, "column", "columns")} matched`),
+  columnsAsk: (n) => `${plural(n, "column was", "columns were")} unclear. Choose a field, or leave it out.`,
+  columnsNoName: "No column holds the guest's name. Choose the one with the names.",
+  columnsAll: (n) => `Show all columns (${n})`,
+  columnsLess: "Hide the columns",
+  ignore: "Ignore",
+  previewLead: (fresh, total) => (fresh === 0 ? `No new rows of ${total}` : `${plural(fresh, "new row", "new rows")} of ${total}`),
+  previewFilter: "Show preview rows",
+  previewKind: { review: "Needs a look", new: "New", duplicate: "Duplicate", invalid: "Not valid", all: "All rows" },
+  previewNone: "There are no rows here.",
+  previewRestClean: (n) => `The other rows are clean (${plural(n, "row", "rows")}).`,
+  previewShowAll: "Show all rows",
+  colKind: "Kind",
+  rowKind: { new: "New", duplicate: "Duplicate", invalid: "Not valid" },
+  rowsRead: (n: number) => (n === 0 ? "no rows" : plural(n, "row", "rows")),
+  countNew: (n: number) => (n === 0 ? "no new rows" : plural(n, "new row", "new rows")),
+  countDup: (n: number) => (n === 0 ? "no duplicate rows" : plural(n, "duplicate row", "duplicate rows")),
+  countInvalid: (n: number) => (n === 0 ? "no invalid rows" : plural(n, "invalid row", "invalid rows")),
+  importCommit: (n: number) => (n === 0 ? "No guests to import" : `Import ${plural(n, "guest", "guests")}`),
+  importAnother: "Import another file",
+  importLastReport: "Last import report",
+  importUnverified: "Could not verify the result of the import.",
+  importCheckStatus: "Check import status",
+  importSkipped: (n) => `Skipped ${plural(n, "row", "rows")}.`,
+  importUndo: "Undo the import",
+  importUndone: (n: number, kept: number) =>
+    kept
+      ? `Removed ${plural(n, "guest", "guests")}. ${kept} stayed because the team edited them after the import.`
+      : `Removed ${plural(n, "guest", "guests")}`,
+  importUndoFailed: "The undo did not go through. Try again.",
+  importAlreadyUndone: "This import was undone already.",
+  change: {
+    title_split: "Title split from the name",
+    phone_cleaned: "Phone written the standard way",
+    phone_dropped: "Phone not valid, removed",
+    type_unknown: "Unknown category",
+    session_unknown: "Unknown session",
+    status_unknown: "Unknown status, taken as not called",
+    seats_defaulted: "Seats not understood, taken as one seat",
+    spaces_cleaned: "Extra spaces removed",
+    detail_invalid: "A detail's value did not fit its kind, left empty",
+  },
+  problem: {
+    missing_name: "No name",
+    name_too_long: `Name exceeds ${GUEST_NAME_LIMIT} characters. Shorten it in the file and upload again.`,
+    seats_out_of_range: "Seats out of range",
+    detail_required: "A required detail has no value",
+  },
+  changesMade: (n) => `Tidied in the file (${plural(n, "change", "changes")})`,
+  templateRows: [
+    [1, "معالي", "اسم تجريبي أول", "منصب تجريبي", "جهة تجريبية", "0520000001", "كبار الشخصيات", "الحفل", 2, "مؤكد", 5, ""],
+    [2, "الأستاذ", "اسم تجريبي ثان", "", "", "0520000002", "الضيوف", "العشاء", 1, "لم يتم الاتصال", 3, ""],
+  ],
+  importDetailsGroup: "Guest details",
+  importRequiredUnmapped: (label: string) =>
+    `"${label}" is required and has no column: every row is not valid until you match it to a column.`,
+};

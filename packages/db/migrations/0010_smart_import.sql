@@ -1,0 +1,1 @@
+ALTER TABLE `branding` ADD `import_ai_enabled` integer DEFAULT false NOT NULL;

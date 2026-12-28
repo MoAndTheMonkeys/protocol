@@ -1,0 +1,17 @@
+packages:
+  - apps/*
+  - packages/*
+
+minimumReleaseAgeExclude:
+  - '@cloudflare/workers-types@5.20261203.1'
+
+allowBuilds:
+  esbuild: true
+  workerd: true
+  sharp: true
+
+# drizzle-kit 0.31 still loads @esbuild-kit, which asks for esbuild 0.18 (advisory GHSA-67mh-4wv8-2f99,
+# a dev-server issue). The patched esbuild that drizzle-kit itself uses
+# serves it too; `drizzle-kit generate` checked with it. Drop this when drizzle-kit drops @esbuild-kit.
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.12

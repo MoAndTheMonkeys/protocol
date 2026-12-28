@@ -1,0 +1,98 @@
+# This project's check: `python check.py`. How steps, bans and debt work: the top of check.py.
+
+[[step]]
+name = "types"
+run = "pnpm run typecheck"
+
+[[step]]
+name = "format"
+run = 'pnpm exec prettier --check "**/*.{ts,tsx,css,mjs,cjs}" --log-level warn --cache --cache-strategy content'
+
+[[step]]
+name = "lint-api"
+run = "pnpm exec eslint apps/api"
+fast = "pnpm exec eslint apps/api --cache --cache-strategy content --cache-location node_modules/.cache/eslint-api/"
+why = "--fast reuses the result of a file whose text has not changed, so a finding a type change makes in another, unchanged file waits for the full check and CI, which lint every file."
+
+[[step]]
+name = "lint-web"
+run = "pnpm exec eslint apps/web"
+fast = "pnpm exec eslint apps/web --cache --cache-strategy content --cache-location node_modules/.cache/eslint-web/"
+why = "As lint-api."
+
+[[step]]
+name = "lint"
+run = 'pnpm exec eslint . --ignore-pattern "apps/api/**" --ignore-pattern "apps/web/**"'
+fast = 'pnpm exec eslint . --ignore-pattern "apps/api/**" --ignore-pattern "apps/web/**" --cache --cache-strategy content --cache-location node_modules/.cache/eslint-rest/'
+why = "Together with lint-api and lint-web this is `eslint .`, split in three so the two apps' type-aware lint runs at once. As lint-api for --fast."
+
+[[step]]
+name = "comments"
+run = "node check-comments.mjs apps packages scripts .claude/skills/verify-protocol .github/workflows eslint.config.mjs knip.json tsconfig.base.json vitest.config.ts check-comments.mjs check-notes.mjs"
+why = "No comments in the code: a name, a type or a test title says it; an outside constraint goes in docs/NOTES.md under the file it explains, or for scripts/, the verify driver and the workflows in .claude/skills/verify-protocol (SKILL.md, features/). The paths in this run line are the rule's whole scope; .sql migrations are out of it, being applied history that is never edited."
+
+[[step]]
+name = "notes"
+run = "node check-notes.mjs docs/NOTES.md apps packages eslint.config.mjs knip.json vitest.config.ts check-comments.mjs check.toml"
+why = "A note in docs/NOTES.md names the code it explains; when the code goes or is renamed, the note goes or follows it."
+
+[[step]]
+name = "public"
+run = "node scripts/check-public.mjs"
+why = "Everything here is public: no private name, address, key, own folder, recording or real list. Put words of your own in internal/public-denylist.txt (git-ignored) and it finds those too."
+
+[[step]]
+name = "unused"
+run = "pnpm exec knip --no-progress"
+why = "An unused file, export or dependency is deleted, not kept for later."
+
+[[step]]
+name = "tests"
+run = "pnpm exec vitest run --project=!api-generated"
+
+[[step]]
+name = "generated-tests"
+run = "pnpm exec vitest run --project=api-generated"
+slow = true
+why = "The API's invariant and model suites (apps/api/test/invariants-*, models-*), the slowest third of the tests: the full check and CI run them, --fast does not."
+
+[[step]]
+name = "build"
+run = "pnpm run build"
+slow = true
+
+[[ban]]
+name = "box-path"
+pattern = '(?i)\b[a-z]:[\\/]+users[\\/]|/home/\w+/|/Users/\w+/'
+files = ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"]
+why = "A literal path works on one box only. Keep it in a config file, or take it from an argument, an environment variable or os.homedir()."
+
+[[ban]]
+name = "silenced"
+pattern = 'eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error'
+files = ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"]
+why = "Fix what the tool reports. When a rule is wrong for this project, change it in eslint.config.mjs in its own commit and say why."
+
+[[ban]]
+name = "focused-test"
+pattern = '\b(it|test|describe)\.only\('
+files = ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs"]
+why = "A focused test hides the rest of the suite. Remove .only."
+
+[[ban]]
+name = "real-family-name"
+pattern = '(?<![\u0621-\u064A])(العتيبي|القحطاني|الحربي|الشمري|العنزي|القرني|البيشي|الزهراني|الغامدي|المطيري|العسيري|الدوسري|السبيعي|الجهني|المالكي|البلوي|الخالدي|التميمي|العمري|الشرقي|الفيصل|السديري|الراجحي|الأنصاري|الشهراني|البقمي|آل سعود|آل الشيخ|آل نهيان|آل مكتوم)(?![\u0621-\u064A])'
+files = ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.mjs", "**/*.cjs", "**/*.sql", "**/*.md", "**/*.html"]
+why = "An invented guest with a real family name can be a real person, and the list then reads like a real one. Take the family names in packages/domain/src/sample.ts: they are words such as «the example» and «the fictional», chosen to be plainly invented."
+
+[[ban]]
+name = "invented-family-name"
+pattern = '(?<![\u0621-\u064A])(?:بن|بنت|ابن) [\u0621-\u064A]+ (?!(?:الافتراض[يى]|النموذج[يى]|المثال[يى]|الاختبار[يى]|التوضيح[يى]|التخيل[يى]|الرقم[يى]|التمثيل[يى]|القصص[يى]|الروائ[يى]|المسرح[يى]|التدريب[يى]|التعليم[يى]|الكرتون[يى]|الشكل[يى]|البرمج[يى]|السينمائ[يى]|الأسطور[يى]|الحكائ[يى]|الوهم[يى]|المفترض|التقريب[يى]|المختلق|التجريب[يى]|التجريبية|التجريبيه)(?![\u0621-\u064A]))ال[\u0621-\u064A]+'
+files = ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.mjs", "**/*.cjs", "**/*.sql", "**/*.md", "**/*.html"]
+why = "The family name after «بن» or «بنت» is not one of the made-up ones. Take one from packages/domain/src/sample.ts."
+
+[[ban]]
+name = "sample-phone"
+pattern = '(?:(?<![\d.])(?:(?:\+|[0٠۰]{2})?(?:966|٩٦٦|۹۶۶)[ -]?\(?[0٠۰]?\)?[ -]?|\(?[0٠۰])|(?<![\w.#-]))[5٥۵][ -]?(?![2٢۲])\d(?:\)?[ -]?\d){7}(?!\d)|(?<![\d.])(?:966|0)5[013-9]\d*(?:\$\{|["\x27] ?(?:\+|\|\|))|\+(?!966|44 ?20 ?7946 ?0)[1-9](?:[ -]?\d){7,14}(?!\d)'
+files = ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.mjs", "**/*.cjs", "**/*.sql", "**/*.md", "**/*.html", "**/*.json"]
+why = "Any other mobile number can be a real person's. Start an invented one with 052, which no operator holds today (docs/NOTES.md, packages/domain/src/sample.ts)."

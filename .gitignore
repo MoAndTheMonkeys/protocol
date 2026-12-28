@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+.env
+.env.*
+.dev.vars
+*.local
+.DS_Store
+evidence/
+internal/
+*.xlsx
+packages/db/migrations/meta/*.tmp
+apps/api/wrangler.deploy.jsonc
+apps/web/site.deploy.json

@@ -1,0 +1,252 @@
+.skiplink {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 8px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-tap-min);
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 24px));
+}
+.skiplink:focus {
+  transform: none;
+  box-shadow: var(--shadow-lg);
+}
+#content:focus {
+  outline: none;
+}
+
+.topbar .brand b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+@media (max-width: 699px) {
+  .topbar .helpbtn {
+    position: relative;
+    width: var(--size-tap-min);
+    padding: 0;
+    justify-content: center;
+  }
+  .topbar .helpbtn .helpword {
+    display: none;
+  }
+  .topbar .helpbtn .badge {
+    position: absolute;
+    top: -4px;
+    inset-inline-end: -4px;
+  }
+}
+
+.seg,
+.filters {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+select,
+select.input {
+  -webkit-appearance: none;
+  appearance: none;
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%234D5761' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  padding-inline-end: 34px;
+}
+[dir="rtl"] select,
+[dir="rtl"] select.input {
+  background-position: left 12px center;
+}
+select.input[style] {
+  padding-inline-end: 30px !important;
+  background-position: right 8px center;
+}
+[dir="rtl"] select.input[style] {
+  background-position: left 8px center;
+}
+.chip:has(> select) {
+  position: relative;
+  padding: 0;
+}
+.chip > select {
+  min-height: 38px;
+  margin-block: -1px;
+  padding-block: 0;
+  padding-inline: 14px 32px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: inherit;
+  cursor: pointer;
+}
+.chip:has(> select)::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.sortpick {
+  position: relative;
+  padding-inline-end: 0;
+}
+.sortpick select {
+  align-self: stretch;
+  min-height: 34px;
+  padding-inline: 2px 28px;
+  cursor: pointer;
+}
+.sortpick::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .btn.small,
+  .chip,
+  .xchip,
+  .backlink {
+    min-height: var(--size-tap-min);
+  }
+  .chip > select,
+  .sortpick,
+  .sortpick select {
+    min-height: var(--size-tap-min);
+  }
+  .link {
+    min-width: var(--size-tap-min);
+    justify-content: center;
+  }
+  .starpick button {
+    width: var(--size-tap-min);
+    height: var(--size-tap-min);
+  }
+  details > summary:not(.link) {
+    padding-block: 10px;
+  }
+  .xchip button {
+    position: relative;
+    isolation: isolate;
+    width: var(--size-tap-min);
+    height: var(--size-tap-min);
+    margin-block: -4px;
+    margin-inline-end: -6px;
+    background: none;
+  }
+  .xchip button::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    z-index: -1;
+    border-radius: var(--radius-full);
+    background: var(--color-surface-muted);
+  }
+  .auth .auth-foot a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--size-tap-min);
+    min-height: var(--size-tap-min);
+  }
+  .stepper input {
+    min-height: var(--size-tap-min);
+  }
+  .topbar .brand {
+    min-height: var(--size-tap-min);
+  }
+}
+
+.meta {
+  column-gap: 14px;
+  overflow: hidden;
+  overflow: clip;
+}
+.meta > .sepdot,
+.meta .dval > .sepdot {
+  display: none;
+}
+.meta > .sepdot + *,
+.meta > .dval {
+  position: relative;
+}
+.meta > .sepdot + *::after,
+.meta > .dval::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -8.5px;
+  top: calc(50% - 1.5px);
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+.statline b.word {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.seg button b,
+.seg a .count,
+.chip b,
+.meta > span,
+.typetag {
+  unicode-bidi: isolate;
+}
+
+.sepline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  overflow: hidden;
+  overflow: clip;
+}
+.sepline > span {
+  position: relative;
+  min-width: 0;
+}
+.sepline > span + span::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -7.5px;
+  top: calc(50% - 1.5px);
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+
+.eventcard .door-day {
+  border-radius: 12px;
+  text-wrap: balance;
+}

@@ -1,0 +1,123 @@
+{
+  "apps/api/test/heldRetry.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/api/test/imports.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/domain/test/seating.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "scripts/invitations-check.mjs": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/setup-check.mjs": {
+    "no-useless-assignment": {
+      "count": 7
+    }
+  },
+  "scripts/smart-import-proof.mjs": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "scripts/smart-import-real.mjs": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/tables-check.mjs": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/ui-access-followup.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-auto.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-halls-drafts.cjs": {
+    "no-redeclare": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "scripts/ui-known-fixes.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-platform-whatsapp.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-polish.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-seating.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-sender.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-shell-home.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-design.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-door-seating.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-design-more.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-purge.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-tables.cjs": {
+    "no-redeclare": {
+      "count": 1
+    }
+  },
+  "scripts/ui-whatsapp-held.cjs": {
+    "no-redeclare": {
+      "count": 2
+    }
+  }
+}

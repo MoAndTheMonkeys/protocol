@@ -1,0 +1,128 @@
+.sx-doorhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sx-doorhead .title {
+  margin: 0;
+}
+.sx-doorhead .sx-pickers {
+  flex: 1;
+}
+.sx-doorsearch {
+  position: sticky;
+  top: 72px;
+  z-index: 10;
+  margin-top: 8px;
+}
+.sx-doorsearch button {
+  width: var(--size-tap-min);
+  height: var(--size-tap-min);
+  display: grid;
+  place-items: center;
+  margin-inline-end: -8px;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.sx-doorbar {
+  margin-top: 8px;
+}
+.sx-doorbar .progress {
+  height: 6px;
+  margin: 0;
+}
+.sx-doorbar .progress i {
+  transition: width 0.22s var(--ease-out);
+}
+.sx-doorbar .sub {
+  margin-top: 4px;
+  justify-content: space-between;
+}
+.sx-doorbar .sepline > span + span::after {
+  display: none;
+}
+.sx-doorbar b {
+  color: var(--color-text);
+}
+.sx-doorshow {
+  margin-top: 4px;
+}
+.sx-doorlist {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.sx-doorrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.sx-doorrow .who {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+  overflow-wrap: anywhere;
+}
+.sx-doorrow .who b {
+  font-size: 17px;
+  line-height: 23px;
+}
+.sx-doorrow .who small {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--color-text-secondary);
+}
+.sx-doorrow .ph {
+  display: inline-block;
+  margin-inline: 8px;
+  font-weight: 700;
+  color: var(--color-text);
+  unicode-bidi: isolate;
+}
+.sx-in {
+  flex: none;
+  width: 88px;
+  min-height: 56px;
+  padding: 0 8px;
+  border: 1.5px solid var(--color-primary-text);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  font-weight: 700;
+  font-size: 18px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4px;
+}
+.sx-in.on {
+  background: color-mix(in srgb, var(--color-success) 88%, black);
+  border-color: transparent;
+  color: var(--color-on-status);
+  font-size: 14px;
+}
+.sx-doorsofar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-success-text);
+  font-weight: 600;
+}
+.sx-center {
+  justify-content: center;
+  margin: 12px 0;
+}
+.sx-center output {
+  font-size: 28px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-doorbar .progress i {
+    transition: none;
+  }
+}

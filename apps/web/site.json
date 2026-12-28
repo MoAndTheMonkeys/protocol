@@ -1,0 +1,7 @@
+{
+  "operator": "Your organisation",
+  "contactEmail": "privacy@example.com",
+  "privacyUpdated": "2026-12-27",
+  "sourceUrl": "https://github.com/MoAndTheMonkeys/protocol",
+  "noindexHosts": ["staging-guests.example.com"]
+}
