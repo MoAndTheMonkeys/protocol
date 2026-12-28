@@ -149,7 +149,7 @@ A send by hand or a scheduled send of more than 99 messages, and an outside send
 
 ## 6. Import undo
 
-**Holds.** Undoing an import puts back what was there before it. The rows it added that nobody edited since are removed (soft-deleted), and edited ones are kept. Its guest details are switched off for the event. The blanks it filled on directory people (phone, email, honorific, position, entity) are cleared where the person was not edited since. Its history lines stay. An undo sent twice lands once.
+**Holds.** Undoing an import puts back what was there before it. It keeps guests edited since the import, guests with an active answer link and guests with an outgoing message that has not failed. It soft-deletes the other rows it added. Its guest details are switched off for the event. The blanks it filled on directory people (phone, email, honorific, position, entity) are cleared where the person was not edited since. Its history lines stay. An undo sent twice lands once.
 
 **By design.** Guest details an import created in the organisation's library stay there, switched off for the event. An imported guest placed on the board and then undone leaves a gap, as any deleted guest does (2a). The answers import (`routes/sender/answerImports.ts`) puts back statuses and the needs-call flag only where untouched since, and its undo is not a decision about attendance (12).
 

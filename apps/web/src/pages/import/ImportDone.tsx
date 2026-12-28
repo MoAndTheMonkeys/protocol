@@ -48,7 +48,7 @@ export function ImportDone({
     <main className="page">
       <PageHead title={t.importTitle} />
       {closed && <ClosedNotice eventId={eventId} text={t.commitRefused.event_closed!} unsaved={false} />}
-      <Notice tone="ok">{t.importDone(report.added)}</Notice>
+      {!alreadyUndone && <Notice tone="ok">{t.importDone(report.added)}</Notice>}
       {skippedLines(report.skipped).map((line) => (
         <Notice key={line} tone="info">
           {line}

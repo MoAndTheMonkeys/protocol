@@ -84,7 +84,7 @@ export const peopleAr = {
   copyNothing: "لا أحد للنسخ",
   copyDone: (n: number, skipped: number, event: string) =>
     `أضيف ${countAr(n, forms.guest)} إلى ${event}${skipped ? `، وتخطينا من في القائمة (${countAr(skipped, forms.guest)})` : ""}`,
-  copyUndone: "تراجعنا عن النسخ",
+  copyUndone: "تراجعنا عن النسخ. يبقى من عُدّلت بياناتهم أو وُجّهت إليهم دعوة.",
   copyClosed: (name: string) => `الفعالية «${name}» مغلقة، فلا ينسخ إليها أحد.`,
   copyUndoClosed: "الفعالية مغلقة، فلا تراجع عن النسخ.",
   addToClosed: (name: string) => `الفعالية «${name}» مغلقة، فلم يضف إليها.`,

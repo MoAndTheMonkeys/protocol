@@ -43,11 +43,9 @@ export const importEn: typeof importAr = {
   importSkipped: (n) => `Skipped ${plural(n, "row", "rows")}.`,
   importUndo: "Undo the import",
   importUndone: (n: number, kept: number) =>
-    kept
-      ? `Removed ${plural(n, "guest", "guests")}. ${kept} stayed because the team edited them after the import.`
-      : `Removed ${plural(n, "guest", "guests")}`,
+    `${n ? `Removed ${plural(n, "guest", "guests")}` : "No guests were removed"}.${kept ? ` ${kept} stayed on the list because they were edited or invited after the import.` : ""}`,
   importUndoFailed: "The undo did not go through. Try again.",
-  importAlreadyUndone: "This import was undone already.",
+  importAlreadyUndone: "This import was undone already. Guests edited or invited after it stay on the list.",
   change: {
     title_split: "Title split from the name",
     phone_cleaned: "Phone written the standard way",

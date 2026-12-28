@@ -84,7 +84,7 @@ export const peopleEn: typeof peopleAr = {
   copyDo: (label) => `Copy ${label}`,
   copyNothing: "No one to copy",
   copyDone: (n, skipped, event) => `Added ${n} to ${event}${skipped ? `, and skipped ${skipped} already there` : ""}`,
-  copyUndone: "The copy was undone",
+  copyUndone: "The copy was undone. Guests edited or invited since the copy stay on the list.",
   copyClosed: (name) => `"${name}" is closed, so no one is copied into it.`,
   copyUndoClosed: "The event is closed, so the copy cannot be undone.",
   addToClosed: (name) => `"${name}" is closed, so they were not added to it.`,
