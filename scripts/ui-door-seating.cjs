@@ -215,10 +215,12 @@ async function door(browser, run, ev) {
     await shot(page, run, "door-four-of-four");
     run.offlineOnPurpose = true;
     try {
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await ctx.setOffline(true);
       await page.locator(".toast button", { hasText: w.undo }).click();
       const warning = page.getByRole("alert").filter({ hasText: run.lang === "ar" ? "التراجع" : "undo" });
       await warning.waitFor({ timeout: 4000 });
+      check(await warning.evaluate((el) => el.getBoundingClientRect().top >= 0), `${run.tag} the undo warning stays in view down the list`);
       await shot(page, run, "door-undo-offline");
       await ctx.setOffline(false);
       await warning.getByRole("button", { name: run.lang === "ar" ? "إعادة المحاولة" : "Try again" }).click();

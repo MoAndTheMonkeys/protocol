@@ -221,6 +221,7 @@ describe("the set-based save keeps its guarantees", () => {
     expect(await call("POST", answers, body)).toMatchObject({ status: 201, data: { flagged: 1 } });
     expect(count(raw, `SELECT count(*) AS n FROM guest WHERE needs_call_at > ${cleared}`)).toBe(1);
     expect(await call("POST", `${answers}/${body.jobId}/undo`, {})).toMatchObject({ status: 200, data: { unflagged: 1 } });
+    expect(count(raw, `SELECT count(*) AS n FROM guest WHERE updated_at > ${cleared}`)).toBe(1);
     vi.restoreAllMocks();
   });
 });
