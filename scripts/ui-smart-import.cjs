@@ -215,9 +215,22 @@ const guestCount = async (eventId) =>
     check((await guestCount(eventId)) === 0, "Undo: the AI-tidied import is removed whole");
     await shot(page, "07-import-undone-ar");
 
+    let answerConfig;
+    const configHeld = new Promise((done) => (answerConfig = done));
+    await page.route("**/api/config", async (route) => {
+      await configHeld;
+      await route.continue();
+    });
     await page.goto(`${BASE}/e/${eventId}/import`);
     await upload(page, failCsv);
+    await page.locator("table.data").first().waitFor({ timeout: 20000 });
+    check(
+      (await page.locator(".smart-bar .notice.warn").count()) === 0,
+      "Slow start: the file opens before the app knows whether AI is on",
+    );
+    answerConfig();
     await page.locator(".smart-bar .notice.warn").waitFor({ timeout: 20000 });
+    await page.unroute("**/api/config");
     const why = await page.locator(".smart-bar .notice.warn").innerText();
     check(/خدمة الذكاء الاصطناعي غير متاحة الآن، فيظهر الربط المعتاد/.test(why), "Fallback: the usual mapping with a one-line reason", why);
     check(await page.locator("table.data").first().isVisible(), "Fallback: the mapping and preview still work");
