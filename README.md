@@ -4,7 +4,7 @@
 For the team that receives an organisation's guests. Arabic first, English too, on any phone.</p>
 <p align="center"><a href="docs/DETAILS.md#try-it"><b>Try it on your computer</b></a> &nbsp;·&nbsp; <a href="docs/OPERATE.md">Put it online</a> &nbsp;·&nbsp; <a href="docs/DETAILS.md">Full details</a></p>
 
-https://github.com/user-attachments/assets/f4cb5384-9b6a-4784-9ffa-bd0aa3dbb822
+https://github.com/user-attachments/assets/621cfc36-d40b-402a-abfc-187f41b8e00e
 
 ## Highlights
 
