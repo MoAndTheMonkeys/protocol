@@ -391,7 +391,7 @@ export const ar = {
   needsCallHint: "رد الضيف بنص لم نفهمه. اقرأ الرد واتصل به، ثم علم المتابعة.",
   needsCallClear: "تمت المتابعة",
   needsCallCleared: "أزيلت علامة الاتصال",
-  needsCallChanged: "تغيرت علامة الاتصال قبل قليل، فلم نزلها. اقرأ آخر رد للضيف.",
+  needsCallChanged: "تغيّرت علامة الاتصال. راجع آخر رد للضيف قبل المتابعة.",
   stoppedMessages: "أوقف الرسائل",
   aboveAllotment: (allotted: number) => `المخصص ${seatsAr(allotted)} فقط`,
   aboveAllotmentLine: (confirmed: number, allotted: number) =>

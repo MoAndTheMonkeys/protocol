@@ -429,7 +429,7 @@ export const en: typeof ar = {
   needsCallHint: "The guest replied with text we did not understand. Read the reply and call them, then mark it followed up.",
   needsCallClear: "Followed up",
   needsCallCleared: "The call mark was removed",
-  needsCallChanged: "The call mark changed a moment ago, so it was not removed. Read the guest's latest reply.",
+  needsCallChanged: "The call mark changed. Check the latest reply before following up.",
   stoppedMessages: "Stopped messages",
   aboveAllotment: (allotted: number) => `Only ${plural(allotted, "seat", "seats")} allotted`,
   aboveAllotmentLine: (confirmed: number, allotted: number) =>

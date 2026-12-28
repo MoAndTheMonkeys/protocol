@@ -61,10 +61,17 @@ export function DoorPhone({ eventId, me }: { eventId: string; me: Me }) {
     setBusy(e.guestId);
     try {
       door.setArrival(e.guestId, (await send(e, seatsIn(e), version)).arrival);
+      setUndo(null);
     } catch (error) {
-      if (error instanceof ApiError && error.code === "event_closed") toast.show({ text: t.hallErr.event_closed });
-      else if (error instanceof ApiError && error.status === 409) toast.show({ text: t.doorStale });
-      else setUndo({ before: e, version, sessionId });
+      const refused = error instanceof ApiError ? error : null;
+      setUndo(null);
+      if (refused?.code === "event_closed") toast.show({ text: t.hallErr.event_closed });
+      else if (isClosedDay(error)) toast.show({ text: t.doorNoDate });
+      else if (refused?.status === 409 && refused.body.current !== undefined) {
+        const current = refused.body.current as DoorEntry["arrival"];
+        door.setArrival(e.guestId, current);
+        if ((current?.seats ?? 0) !== seatsIn(e)) toast.show({ text: t.doorStale });
+      } else setUndo({ before: e, version, sessionId });
       void door.query.refetch();
     } finally {
       setBusy(null);

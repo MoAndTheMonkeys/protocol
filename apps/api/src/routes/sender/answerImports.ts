@@ -4,6 +4,7 @@ import type { BatchItem } from "drizzle-orm/batch";
 import * as s from "@protocol/db";
 import { commitPlan, OUTSIDE_CHANNEL, planGuestName, summarizeSender, UNDO_OF_A_RETURNED_SHEET } from "@protocol/domain";
 import { allow, eventStatusOf, eventWriteRefusal, writeRefusalOf, type AppEnv, type DB } from "../../context.ts";
+import { clearCallMark } from "../../callMark.ts";
 import { newId } from "../../ids.ts";
 import { eventInOrg } from "../../library.ts";
 import { tooFast } from "../../ratelimit.ts";
@@ -303,7 +304,7 @@ answerImports.post("/events/:eventId/answer-imports/:id/undo", allow("guest.impo
       .from(change)
       .where(and(restoreStatus, mine))
       .returning({ id: guest.id }),
-    db.update(guest).set({ needsCallAt: null, updatedAt: t }).from(change).where(and(clearFlag, mine)).returning({ id: guest.id }),
+    db.update(guest).set(clearCallMark(t)).from(change).where(and(clearFlag, mine)).returning({ id: guest.id }),
     db.select({ count: count() }).from(change).where(statusChanges),
     eventStatusOf(db, orgId, eventId),
   ]);
