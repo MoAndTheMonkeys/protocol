@@ -49,7 +49,7 @@ export function useSheetDraft({
   eventId: string;
   closed: boolean;
   details: DetailDef[];
-  aiReady: boolean;
+  aiReady: boolean | undefined;
   onChange: () => void;
 }) {
   const [draft, setDraft] = useState<SheetDraft | null>(null);
@@ -63,6 +63,9 @@ export function useSheetDraft({
   const pickedFile = useRef(0);
   const opened = useRef(0);
   const run = useRef<{ id: number; ctrl: AbortController | null }>({ id: 0, ctrl: null });
+  const aiReadyNow = useRef(aiReady);
+  aiReadyNow.current = aiReady;
+  const unasked = useRef<{ run: number; grid: Grid } | null>(null);
   useEffect(() => () => run.current.ctrl?.abort(), []);
   useEffect(() => {
     if (closed) run.current.ctrl?.abort();
@@ -121,8 +124,19 @@ export function useSheetDraft({
       decisions: new Map(),
     });
     const unsure = rulesUnsure(sheet, { requiredDetailIds: details.filter((d) => d.required).map((d) => d.id) });
-    if (unsure.length && aiReady && !closedNow.current) void layWithAi(grid, beginRun());
+    unasked.current = unsure.length ? { run: run.current.id, grid } : null;
+    askAiOnceKnown();
   }
+
+  function askAiOnceKnown() {
+    const waiting = unasked.current;
+    if (!waiting || aiReadyNow.current === undefined) return;
+    unasked.current = null;
+    if (aiReadyNow.current && !closedNow.current && waiting.run === run.current.id) void layWithAi(waiting.grid, beginRun());
+  }
+  const ask = useRef(askAiOnceKnown);
+  ask.current = askAiOnceKnown;
+  useEffect(() => ask.current(), [aiReady]);
 
   async function read(file: File) {
     const picked = ++pickedFile.current;

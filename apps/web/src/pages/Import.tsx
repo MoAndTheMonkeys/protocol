@@ -36,7 +36,7 @@ export function Import({ eventId, closed }: { eventId: string; closed: boolean }
     eventId,
     closed,
     details: ev.data?.details ?? [],
-    aiReady: aiConfigured && Boolean(me?.branding.importAiEnabled),
+    aiReady: config.isPending ? undefined : aiConfigured && Boolean(me?.branding.importAiEnabled),
     onChange: () => {
       report.forget();
       setRefusal(null);
