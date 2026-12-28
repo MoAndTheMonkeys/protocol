@@ -30,6 +30,7 @@ export function DoorPhone({ eventId, me }: { eventId: string; me: Me }) {
   const [q, setQ] = useState("");
   const [show, setShow] = useState<Show>("all");
   const [ask, setAsk] = useState<DoorEntry | null>(null);
+  const [undo, setUndo] = useState<{ before: DoorEntry; version: number; sessionId: string | null } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   useTitle(t.doorTitle);
   useEffect(() => {
@@ -45,6 +46,10 @@ export function DoorPhone({ eventId, me }: { eventId: string; me: Me }) {
   const waitingRows = (d?.noSeat ?? []).filter(keep);
   const narrowed = q.trim() !== "" || show !== "all";
   const asked = ask && (counts.all.find((e) => e.guestId === ask.guestId) ?? ask);
+  const unconfirmed =
+    undo &&
+    undo.sessionId === sessionId &&
+    counts.all.find((e) => e.guestId === undo.before.guestId && e.arrival?.version === undo.version);
 
   const openSheet = (e: DoorEntry) => {
     setAsk(e);
@@ -53,11 +58,16 @@ export function DoorPhone({ eventId, me }: { eventId: string; me: Me }) {
   const send = (e: DoorEntry, seats: number, version: number) => markArrival(eventId, { guestId: e.guestId, sessionId, seats, version });
 
   async function takeBack(e: DoorEntry, version: number) {
+    setBusy(e.guestId);
     try {
       door.setArrival(e.guestId, (await send(e, seatsIn(e), version)).arrival);
     } catch (error) {
       if (error instanceof ApiError && error.code === "event_closed") toast.show({ text: t.hallErr.event_closed });
+      else if (error instanceof ApiError && error.status === 409) toast.show({ text: t.doorStale });
+      else setUndo({ before: e, version, sessionId });
       void door.query.refetch();
+    } finally {
+      setBusy(null);
     }
   }
 
@@ -144,6 +154,19 @@ export function DoorPhone({ eventId, me }: { eventId: string; me: Me }) {
         )}
       </label>
       {readOnly && <Notice tone="info">{t.hallErr.event_closed}</Notice>}
+      {canTick && undo && unconfirmed && (
+        <Notice tone="err">
+          {t.doorUndoUnknown(fullName(unconfirmed), seatsIn(unconfirmed))}
+          <div className="row-actions">
+            <button type="button" className="btn small" disabled={!!busy} onClick={() => void takeBack(undo.before, undo.version)}>
+              {t.retry}
+            </button>
+            <button type="button" className="link" onClick={() => setUndo(null)}>
+              {t.close}
+            </button>
+          </div>
+        </Notice>
+      )}
       {!d ? (
         door.query.isError ? (
           <ErrorBox what={t.loadWhat.door} onRetry={() => void Promise.all([choice.halls.refetch(), door.query.refetch()])} />
