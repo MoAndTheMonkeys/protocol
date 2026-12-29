@@ -15,7 +15,6 @@ import {
 } from "@protocol/domain";
 import { t } from "./strings.ts";
 import { heldBack, useStanding } from "./lib/access.ts";
-import { DEFAULT_LOGO } from "./lib/brand.ts";
 import { useEvents, useEventStatus, type Me } from "./lib/data.ts";
 import { fmtEventDay } from "./lib/format.ts";
 import { evName, pick } from "./lib/i18n.ts";
@@ -26,7 +25,7 @@ import { MENU_COLUMN_MEDIA } from "./lib/wide.ts";
 import { loadScreenOf, routeFor } from "./routes.tsx";
 import { screen, ScreenWait } from "./screen.tsx";
 import { Dock } from "./Dock.tsx";
-import { ConfirmSheet, useAction } from "./kit.tsx";
+import { ConfirmSheet, useAction, Logo } from "./kit.tsx";
 import { HelpButton, HelpChat } from "./pages/HelpButton.tsx";
 import { SideMenu } from "./SideMenu.tsx";
 import { EventUnavailable, Icon, LangSwitch, PageLoading, Screenful, ThemeSwitch } from "./ui.tsx";
@@ -259,7 +258,7 @@ function Brand({ me, event }: { me: Me; event: EventSummary | null }) {
   const days = event ? daysUntil(event.startsOn, riyadhDay(Date.now())) : null;
   return (
     <a className="brand" href="/" onClick={linkClick}>
-      {b.logo ? <img src={b.logo} alt={orgName} /> : <img className="mark" src={DEFAULT_LOGO} alt="" />}
+      {b.logo ? <img src={b.logo} alt={orgName} /> : <Logo />}
       <span className="brand-text">
         <b>{b.logo && event ? evName(event) : orgName}</b>
         {event?.startsOn && (

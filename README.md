@@ -1,4 +1,4 @@
-<p align="center"><img src="apps/web/public/icon.svg" width="96" alt=""></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="apps/web/public/icon.svg"><img src="apps/web/public/icon-animated.svg" width="96" alt=""></picture></p>
 <h1 align="center">Protocol <span lang="ar">بروتوكول</span></h1>
 <p align="center"><b>One guest list, from the invitation to the door.</b><br>
 For the team that receives an organisation's guests. Arabic first, English too, on any phone.</p>

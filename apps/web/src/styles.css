@@ -186,6 +186,9 @@ h3 {
   text-decoration: none;
   color: inherit;
 }
+.app-logo {
+  display: contents;
+}
 .topbar .brand img {
   height: 36px;
   width: auto;

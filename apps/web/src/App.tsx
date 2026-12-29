@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { t } from "./strings.ts";
 import { AccessProvider, earlyReadsFor, heldBack, useStanding } from "./lib/access.ts";
 import { allowEarly } from "./lib/api.ts";
-import { applyBranding, DEFAULT_LOGO } from "./lib/brand.ts";
+import { applyBranding } from "./lib/brand.ts";
 import { useConfig, useMe } from "./lib/data.ts";
 import { afterFirstScreen, startMonitoring } from "./lib/monitoring.ts";
 import { setOrgWords } from "./lib/words.ts";
@@ -13,6 +13,7 @@ import { screen, ScreenWait } from "./screen.tsx";
 import { loadMenuScreens } from "./routes.tsx";
 import { Shell } from "./Shell.tsx";
 import { authClient } from "./lib/session.ts";
+import { Logo } from "./kit.tsx";
 
 const SignIn = screen(() => import("./pages/SignIn.tsx"), "SignIn", ["signin"]);
 const ResetPassword = screen(() => import("./pages/SignIn.tsx"), "ResetPassword", ["signin"]);
@@ -92,7 +93,7 @@ function NoOrg() {
     <div className="auth">
       <div className="card">
         <div className="logo">
-          <img src={DEFAULT_LOGO} alt="" />
+          <Logo />
           <h1>{t.noOrgTitle}</h1>
         </div>
         <p className="sub">{t.noOrgSub}</p>

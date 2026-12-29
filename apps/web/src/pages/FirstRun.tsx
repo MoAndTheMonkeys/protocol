@@ -3,11 +3,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import { EMPTY_SETUP, SETUP_STEPS, setupProgress, type SetupState, type SetupStep, type StepState } from "@protocol/domain";
 import { t } from "../strings.ts";
 import { api } from "../lib/api.ts";
-import { DEFAULT_LOGO } from "../lib/brand.ts";
 import { useEvents, useLibrary, type Me } from "../lib/data.ts";
 import { settingsPlaces } from "../lib/menu.ts";
 import { linkClick, navigate, useTitle } from "../lib/router.ts";
-import { Notice } from "../kit.tsx";
+import { Notice, Logo } from "../kit.tsx";
 import { ErrorBox, Icon, Loading, Sheet, useToast } from "../ui.tsx";
 import { STEP_BODIES, stepSummary, teamCounts, TeamInvitationResults, useMembers, type Saver, type TeamInvitation } from "./SetupSteps.tsx";
 import { HelpButton, HelpChat } from "./HelpButton.tsx";
@@ -128,7 +127,7 @@ export function FirstRunWizard({ me }: { me: Me }) {
       <div className="wz-head">
         <div className="top">
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <img src={me.branding.logo ?? DEFAULT_LOGO} alt="" />
+            {me.branding.logo ? <img src={me.branding.logo} alt="" /> : <Logo />}
             <span className="step">{step ? t.stepOf(i + 1, total) : t.setupDone}</span>
           </span>
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
