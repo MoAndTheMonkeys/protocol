@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { t } from "../strings.ts";
-import { DEFAULT_LOGO } from "../lib/brand.ts";
 import { LangSwitch } from "../ui.tsx";
 import "../styles-auth.css";
+import { Logo } from "../kit.tsx";
 
 const ROWS = 7;
 const SEATS = Array.from({ length: ROWS }, (_, row) => {
@@ -47,7 +47,7 @@ export function AuthFrame({
       </aside>
       <main className="auth-main">
         <div className="auth-box">
-          <img src={logo ?? DEFAULT_LOGO} alt="" />
+          {logo ? <img src={logo} alt="" /> : <Logo />}
           <h1>{title}</h1>
           {sub && <p className="sub">{sub}</p>}
           {children}

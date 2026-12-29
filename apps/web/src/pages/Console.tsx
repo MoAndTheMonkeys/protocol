@@ -4,12 +4,11 @@ import { canPlatform, isRole } from "@protocol/domain";
 import { t } from "../strings.ts";
 import { api, ApiError } from "../lib/api.ts";
 import { authClient } from "../lib/auth-client.ts";
-import { DEFAULT_LOGO } from "../lib/brand.ts";
 import type { Me } from "../lib/data.ts";
 import { fmtDateTime } from "../lib/format.ts";
 import { linkClick, match, navigate, useTitle } from "../lib/router.ts";
 import { useConsoleMe, useConsoleOrgs, useInbox, useInboxUnread, useThread, type ConsoleOrg, type SupportMessage } from "../lib/support.ts";
-import { CopyLink, Notice, PageHead, useAction } from "../kit.tsx";
+import { CopyLink, Notice, PageHead, useAction, Logo } from "../kit.tsx";
 import { ErrorBox, Icon, LangSwitch, Loading, Sheet } from "../ui.tsx";
 import { isEn, pick } from "../lib/i18n.ts";
 import { typedText } from "../lib/seating.ts";
@@ -36,7 +35,7 @@ export function Console({ me, path }: { me: Me; path: string }) {
     <>
       <header className="topbar noprint">
         <span className="brand">
-          <img className="mark" src={DEFAULT_LOGO} alt="" />
+          <Logo />
           <b>{t.consoleTitle}</b>
         </span>
         {me.org && (
