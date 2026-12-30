@@ -258,9 +258,10 @@ function Brand({ me, event }: { me: Me; event: EventSummary | null }) {
   const b = me.branding;
   const orgName = pick(b.nameAr, b.nameEn);
   const unnamed = b.nameAr === DEFAULT_BRANDING.nameAr;
+  const house = unnamed && !b.logo;
   const days = event ? daysUntil(event.startsOn, riyadhDay(Date.now())) : null;
   return (
-    <a className={!b.logo && unnamed && !event ? "brand app-only" : "brand"} href="/" onClick={linkClick}>
+    <a className={`brand${house ? " house" : ""}${house && !event ? " app-only" : ""}`} href="/" onClick={linkClick}>
       {b.logo ? <img src={b.logo} alt={orgName} /> : <Logo />}
       <span className="brand-text">
         <b>{(b.logo || unnamed) && event ? evName(event) : orgName}</b>

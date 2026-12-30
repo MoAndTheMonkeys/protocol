@@ -218,9 +218,17 @@ h3 {
   object-fit: contain;
 }
 .topbar .brand .mark {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   flex: none;
+}
+.topbar .brand.house .mark {
+  width: 40px;
+  height: 40px;
+}
+.topbar .brand.app-only b {
+  font-size: 20px;
+  line-height: 28px;
 }
 .app-home {
   display: flex;

@@ -197,11 +197,8 @@ const signsShown = () =>
       name: image.closest("a, aside")?.querySelector("b")?.textContent ?? "",
     }));
 const SIGN_RULES = {
-  home: [
-    "Protocol's sign and name lead home from the top bar",
-    (signs, { device }) => signs[0]?.home && signs[0].width >= (device === DESK ? 40 : 32),
-  ],
-  "sign-in": ["the sign and the name open the app", (signs, { device }) => signs[0]?.width >= (device === DESK ? 200 : 96)],
+  home: ["Protocol's sign and name head the menu and lead home", (sign) => sign.home && sign.width >= 40],
+  "sign-in": ["the sign and the name open the app", (sign, { device }) => sign.width >= (device === DESK ? 200 : 96)],
 };
 const GUEST_PAGES = new Set(["answer", "answer-given"]);
 
@@ -246,16 +243,20 @@ async function walk(browser, look, admin, screens) {
       `${look.name} ${name}: drawn, and nothing scrolls sideways`,
       `${drawn ? "" : "not drawn, "}${sideways}px`,
     );
+    const menuButton = page.locator(".topbar .menu-btn");
+    const inDrawer = name === "home" && (await menuButton.isVisible());
+    if (inDrawer) await menuButton.click();
     const signs = await page.evaluate(signsShown);
     if (SIGN_RULES[name]) {
       const [rule, holds] = SIGN_RULES[name];
       const named = signs[0]?.name === (look.lang === "ar" ? "بروتوكول" : "Protocol");
       check(
-        signs.length === 1 && signs[0].drawn && named && holds(signs, look),
+        signs.length === 1 && signs[0].drawn && named && holds(signs[0], look),
         `${look.name} ${name}: ${rule}, once`,
         JSON.stringify(signs),
       );
     }
+    if (inDrawer) await page.keyboard.press("Escape");
     if (GUEST_PAGES.has(name)) check(signs.length === 0, `${look.name} ${name}: a guest sees no sign of Protocol`, JSON.stringify(signs));
     check(!(await page.evaluate(underTheButtons)), `${look.name} ${name}: the days left show whole in the top bar`);
     check(faint.length === 0, `${look.name} ${name}: every word stands out from its ground`, faint.join(" | "));
