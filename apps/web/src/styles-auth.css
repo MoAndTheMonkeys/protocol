@@ -7,6 +7,35 @@
 .auth-brand {
   display: none;
 }
+.auth.split:has(> .house) {
+  grid-template-rows: auto 1fr;
+}
+.auth-brand.house {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(12px + env(safe-area-inset-top)) 24px 20px;
+  background: var(--color-sign);
+  color: var(--color-on-sign);
+  text-align: center;
+}
+.auth-brand.house .mark {
+  display: block;
+  width: 128px;
+  height: 128px;
+}
+.auth-brand.house b {
+  font-size: 36px;
+  line-height: 48px;
+}
+.auth-brand.house small {
+  font-size: 15px;
+  line-height: 24px;
+  opacity: 0.85;
+}
+.auth-brand.house .auth-hall {
+  display: none;
+}
 .auth-main {
   display: flex;
   flex-direction: column;
@@ -17,14 +46,16 @@
 .auth-box {
   width: min(380px, 100%);
 }
-.auth-box > img,
-.auth-box > .app-logo img {
+.auth-box > img {
   display: block;
   height: 56px;
   max-width: 180px;
   margin-bottom: 16px;
   border-radius: 12px;
   object-fit: contain;
+}
+.auth-box > h1 + form {
+  margin-top: 24px;
 }
 .auth-box > .sub {
   margin-bottom: 24px;
@@ -44,6 +75,7 @@
 }
 .auth .auth-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 4px;
@@ -51,6 +83,10 @@
   padding-top: 16px;
   font-size: 13px;
   color: var(--color-text-muted);
+}
+.auth-maker {
+  flex-basis: 100%;
+  text-align: center;
 }
 .auth .auth-foot a {
   color: inherit;
@@ -113,6 +149,9 @@
   .auth.split {
     grid-template-columns: 6fr 5fr;
   }
+  .auth.split:has(> .house) {
+    grid-template-rows: none;
+  }
   .auth-brand {
     display: flex;
     flex-direction: column;
@@ -141,6 +180,33 @@
     font-size: 17px;
     line-height: 28px;
     opacity: 0.85;
+  }
+  .auth-brand.house {
+    justify-content: center;
+    padding: 24px 64px;
+  }
+  .auth-brand.house .mark {
+    width: min(264px, 30vh);
+    height: min(264px, 30vh);
+  }
+  .auth-brand.house b {
+    font-size: 72px;
+    line-height: 96px;
+  }
+  .auth-brand.house small {
+    margin: 0;
+    font-size: 22px;
+    line-height: 32px;
+  }
+  .auth-brand.house .auth-hall {
+    display: block;
+    max-width: 560px;
+    max-height: 34vh;
+    margin-top: 32px;
+    fill: color-mix(in srgb, var(--color-on-sign) 22%, transparent);
+  }
+  .auth-brand.house .auth-hall rect {
+    display: none;
   }
   .auth-main {
     justify-content: center;

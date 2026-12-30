@@ -16,12 +16,12 @@ main {
 h1 {
   font-size: 26px;
   margin: 0 0 4px;
-  color: #1e3055;
+  color: #11131b;
 }
 h2 {
   font-size: 19px;
   margin: 28px 0 6px;
-  color: #1e3055;
+  color: #11131b;
 }
 section.en {
   direction: ltr;
@@ -35,7 +35,7 @@ section.en {
   font-size: 14px;
 }
 a {
-  color: #1e3055;
+  color: #11131b;
 }
 ul {
   padding-inline-start: 22px;

@@ -87,8 +87,8 @@ textarea.summary-text {
   min-width: 22px;
   padding: 0 6px;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-action);
+  color: var(--color-on-action);
   font-size: 13px;
   line-height: 22px;
 }
@@ -313,7 +313,7 @@ textarea.summary-text {
 .gpick input {
   width: 20px;
   height: 20px;
-  accent-color: var(--color-primary);
+  accent-color: var(--color-action);
 }
 .choosing .gpick {
   display: grid;

@@ -8,7 +8,7 @@ import { useConfig, useMe } from "./lib/data.ts";
 import { afterFirstScreen, startMonitoring } from "./lib/monitoring.ts";
 import { setOrgWords } from "./lib/words.ts";
 import { match, navigate, usePath } from "./lib/router.ts";
-import { Screenful } from "./ui.tsx";
+import { GuestScreenful, Screenful } from "./ui.tsx";
 import { screen, ScreenWait } from "./screen.tsx";
 import { loadMenuScreens } from "./routes.tsx";
 import { Shell } from "./Shell.tsx";
@@ -27,7 +27,7 @@ export function App() {
   const path = usePath();
   const answer = match("/a/:token", path);
   return (
-    <ScreenWait.Provider value={<Screenful />}>
+    <ScreenWait.Provider value={answer ? <GuestScreenful /> : <Screenful />}>
       {answer ? <AnswerPage token={answer.token!} /> : <MainApp path={path} />}
     </ScreenWait.Provider>
   );

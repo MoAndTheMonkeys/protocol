@@ -150,7 +150,7 @@ function requestTrail(page) {
 
 const waitingOn = (page) =>
   page.evaluate(() => {
-    const spinner = document.querySelector(".auth .spinner")
+    const spinner = document.querySelector(".auth .app-wait")
       ? "the full-page wait"
       : document.querySelector("main.page .spinner")
         ? "the page wait"

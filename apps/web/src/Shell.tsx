@@ -4,6 +4,7 @@ import {
   can,
   checklistOpen,
   daysUntil,
+  DEFAULT_BRANDING,
   doorLanding,
   EMPTY_SETUP,
   eventOpen,
@@ -25,7 +26,7 @@ import { MENU_COLUMN_MEDIA } from "./lib/wide.ts";
 import { loadScreenOf, routeFor } from "./routes.tsx";
 import { screen, ScreenWait } from "./screen.tsx";
 import { Dock } from "./Dock.tsx";
-import { ConfirmSheet, useAction, Logo } from "./kit.tsx";
+import { AppHome, ConfirmSheet, useAction, Logo } from "./kit.tsx";
 import { HelpButton, HelpChat } from "./pages/HelpButton.tsx";
 import { SideMenu } from "./SideMenu.tsx";
 import { EventUnavailable, Icon, LangSwitch, PageLoading, Screenful, ThemeSwitch } from "./ui.tsx";
@@ -168,6 +169,7 @@ export function Shell({ me, path }: { me: Me; path: string }) {
         <button ref={menuBtn} className="iconbtn menu-btn" aria-label={t.menu} aria-expanded={open} onClick={() => setOpen(true)}>
           <Icon name="menu" />
         </button>
+        <AppHome />
         <Brand me={me} event={currentEvent} />
         <button type="button" className="findbtn" aria-label={t.find} onClick={openFind}>
           <Icon name="search" />
@@ -255,12 +257,14 @@ export function Shell({ me, path }: { me: Me; path: string }) {
 function Brand({ me, event }: { me: Me; event: EventSummary | null }) {
   const b = me.branding;
   const orgName = pick(b.nameAr, b.nameEn);
+  const unnamed = b.nameAr === DEFAULT_BRANDING.nameAr;
+  const house = unnamed && !b.logo;
   const days = event ? daysUntil(event.startsOn, riyadhDay(Date.now())) : null;
   return (
-    <a className="brand" href="/" onClick={linkClick}>
+    <a className={`brand${house ? " house" : ""}${house && !event ? " app-only" : ""}`} href="/" onClick={linkClick}>
       {b.logo ? <img src={b.logo} alt={orgName} /> : <Logo />}
       <span className="brand-text">
-        <b>{b.logo && event ? evName(event) : orgName}</b>
+        <b>{(b.logo || unnamed) && event ? evName(event) : orgName}</b>
         {event?.startsOn && (
           <small>
             <span>{fmtEventDay(event.startsOn)}</span>

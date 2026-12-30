@@ -34,7 +34,7 @@ export function Console({ me, path }: { me: Me; path: string }) {
   return (
     <>
       <header className="topbar noprint">
-        <span className="brand">
+        <span className="brand house">
           <Logo />
           <b>{t.consoleTitle}</b>
         </span>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { t } from "./strings.ts";
 import { isActive, menuFor, type MenuContext, type MenuGroup, type MenuLink, type MenuNode } from "./lib/menu.ts";
 import { linkClick } from "./lib/router.ts";
+import { AppHome } from "./kit.tsx";
 import { holdDialogKeys, Icon } from "./ui.tsx";
 
 const holds = (n: MenuNode, path: string): boolean => (n.kind === "link" ? isActive(n, path) : n.items.some((x) => holds(x, path)));
@@ -101,6 +102,7 @@ export function SideMenu({
         aria-label={open ? t.menu : undefined}
       >
         <nav ref={nav} className={`sidemenu${open ? " open" : ""}`} aria-label={t.menu}>
+          <AppHome />
           <div className="who">{who}</div>
           <div className="menu-top">{top.map(renderLink)}</div>
           {groups.map((g) => renderGroup(g, 0))}

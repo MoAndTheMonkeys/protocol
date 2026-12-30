@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
-import { nameKey, normalizePhone } from "../../packages/domain/src/index.ts";
+import { DEFAULT_BRANDING, nameKey, normalizePhone } from "../../packages/domain/src/index.ts";
 import {
   SAMPLE_EVENT,
   SAMPLE_NAMES,
@@ -75,7 +75,7 @@ export function demoSql({ invitations = false, weddingDate = USUAL_WEDDING_DATE 
     `INSERT INTO org_settings (org_id, status_words, tentative_on, setup, updated_at) VALUES (${q(ORG)}, '{}', 1, '{"wizard":"done","steps":{},"hidden":true}', ${now});`,
   );
   add(
-    `INSERT OR REPLACE INTO branding (org_id, name_ar, name_en, logo, primary_color, secondary_color, assistant_enabled, updated_at) VALUES (${q(ORG)}, 'بروتوكول', 'Protocol', NULL, '#1E3055', '#C8963A', 1, ${now});`,
+    `INSERT OR REPLACE INTO branding (org_id, name_ar, name_en, logo, primary_color, secondary_color, assistant_enabled, updated_at) VALUES (${q(ORG)}, 'بروتوكول', 'Protocol', NULL, ${q(DEFAULT_BRANDING.primary)}, ${q(DEFAULT_BRANDING.secondary)}, 1, ${now});`,
   );
   add(`UPDATE "user" SET email_verified = 1 WHERE email IN (${ACCOUNTS.map((a) => q(a.email)).join(", ")});`);
   for (const a of ACCOUNTS) {

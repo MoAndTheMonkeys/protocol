@@ -4,6 +4,7 @@ import { t } from "./strings.ts";
 import { statusLabel } from "./lib/words.ts";
 import { lang, setLang } from "./lib/i18n.ts";
 import { ApiError } from "./lib/api.ts";
+import { DEFAULT_LOGO } from "./lib/brand.ts";
 import { linkClick } from "./lib/router.ts";
 import { setTheme, useTheme } from "./lib/theme.ts";
 
@@ -336,6 +337,17 @@ export function ThemeSwitch({ className }: { className: string }) {
 }
 
 export function Screenful() {
+  return (
+    <div className="auth" aria-busy="true">
+      <picture className="app-wait">
+        <source media="(prefers-reduced-motion: reduce)" srcSet={DEFAULT_LOGO} />
+        <img src="/icon-loading.svg" alt={t.loading} />
+      </picture>
+    </div>
+  );
+}
+
+export function GuestScreenful() {
   return (
     <div className="auth">
       <div className="spinner" aria-label={t.loading} />

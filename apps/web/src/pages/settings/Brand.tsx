@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { checkBrand, textOn, type Branding } from "@protocol/domain";
+import { checkBrand, DEFAULT_BRANDING, textOn, type Branding } from "@protocol/domain";
 import { t } from "../../strings.ts";
 import { ApiError } from "../../lib/api.ts";
 import { applyBranding, DEFAULT_LOGO } from "../../lib/brand.ts";
@@ -12,6 +12,7 @@ import { StatusTag } from "../../ui.tsx";
 
 const MAX_LOGO_BYTES = 300 * 1024;
 const PALETTES = [
+  { primary: DEFAULT_BRANDING.primary, secondary: DEFAULT_BRANDING.secondary },
   { primary: "#1E3055", secondary: "#C8963A" },
   { primary: "#0F5C4D", secondary: "#E9C46A" },
   { primary: "#5B2A86", secondary: "#E0B04A" },
