@@ -19,21 +19,21 @@
   color: var(--color-on-sign);
   text-align: center;
 }
-.house .mark {
+.auth-brand.house .mark {
   display: block;
   width: 128px;
   height: 128px;
 }
-.house b {
+.auth-brand.house b {
   font-size: 36px;
   line-height: 48px;
 }
-.house small {
+.auth-brand.house small {
   font-size: 15px;
   line-height: 24px;
   opacity: 0.85;
 }
-.house .auth-hall {
+.auth-brand.house .auth-hall {
   display: none;
 }
 .auth-main {
@@ -185,7 +185,7 @@
     justify-content: center;
     padding: 24px 64px;
   }
-  .house .mark {
+  .auth-brand.house .mark {
     width: min(264px, 30vh);
     height: min(264px, 30vh);
   }
@@ -198,14 +198,14 @@
     font-size: 22px;
     line-height: 32px;
   }
-  .house .auth-hall {
+  .auth-brand.house .auth-hall {
     display: block;
     max-width: 560px;
     max-height: 34vh;
     margin-top: 32px;
     fill: color-mix(in srgb, var(--color-on-sign) 22%, transparent);
   }
-  .house .auth-hall rect {
+  .auth-brand.house .auth-hall rect {
     display: none;
   }
   .auth-main {
