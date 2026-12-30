@@ -46,6 +46,10 @@
   box-shadow: var(--shadow-lg);
   padding: max(16px, env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
 }
+.sidemenu .app-home {
+  min-height: var(--size-tap);
+  padding: 0 8px 8px;
+}
 .sidemenu .who {
   padding: 8px 8px 12px;
   border-bottom: 1px solid var(--nav-line);
@@ -176,8 +180,27 @@
     height: var(--topbar-h);
   }
   .topbar .menu-btn,
-  .drawer-back {
+  .drawer-back,
+  .sidemenu .app-home,
+  .topbar a.brand .app-logo {
     display: none;
+  }
+  .topbar .app-home {
+    display: flex;
+    flex: none;
+    align-self: stretch;
+    width: var(--menu-w);
+    margin: -8px 0 -9px;
+    margin-inline-start: -12px;
+    padding-inline: 14px;
+    background: var(--nav-bg);
+  }
+  .topbar .app-home:focus-visible {
+    outline-color: var(--nav-text);
+    outline-offset: -4px;
+  }
+  .topbar .brand.app-only {
+    visibility: hidden;
   }
   .shell {
     display: grid;

@@ -6,6 +6,8 @@ export const signinAr = {
   brandLine: "من الدعوة إلى المقعد",
   brandSub: "قوائم الضيوف والدعوات والجلوس والباب والتقرير في مكان واحد.",
   password: "كلمة المرور",
+  signInTitle: "تسجيل الدخول",
+  madeBy: "من صنع مو اند ذا مونكيز",
   signIn: "دخول",
   signUp: "إنشاء حساب",
   haveAccount: "لديك حساب؟ سجل الدخول",

@@ -40,14 +40,23 @@ export function AuthFrame({
 }) {
   return (
     <div className="auth split">
-      <aside className="auth-brand">
-        <Hall />
-        <p>{t.brandLine}</p>
-        <small>{t.brandSub}</small>
-      </aside>
+      {logo ? (
+        <aside className="auth-brand">
+          <Hall />
+          <p>{t.brandLine}</p>
+          <small>{t.brandSub}</small>
+        </aside>
+      ) : (
+        <aside className="auth-brand house">
+          <Logo />
+          <b>{t.appName}</b>
+          <small>{t.signInSub}</small>
+          <Hall />
+        </aside>
+      )}
       <main className="auth-main">
         <div className="auth-box">
-          {logo ? <img src={logo} alt="" /> : <Logo />}
+          {logo && <img src={logo} alt="" />}
           <h1>{title}</h1>
           {sub && <p className="sub">{sub}</p>}
           {children}
@@ -59,6 +68,7 @@ export function AuthFrame({
             <a href={__SOURCE_URL__}>{t.sourceCode}</a>
             <span aria-hidden="true"> · </span>
             <LangSwitch className="link small" />
+            <span className="auth-maker">{t.madeBy}</span>
           </div>
         )}
       </main>

@@ -19,7 +19,7 @@ Preconditions: `vp doctor` prints only `ok` lines.
 
 - **Measured in the page.** `vp run design-ui`. `scripts/ui-design.cjs`, Chromium 1440x900 and WebKit iPhone 15, Arabic and English. It writes crops named `<engine>-<lang>-<what>.png`.
 - **Four screen sizes.** `vp run design-more-ui`. `scripts/ui-design-more.cjs`, four profiles: Chromium 1440x900, WebKit iPhone 15, Chromium 360x780 touch and WebKit 820x1180 touch, Arabic and English. It changes one thing: it schedules a reminder, so the results have a line to measure. Its subtitle step keeps a crop of each page's subtitle and, for the executive report, the whole page per profile (`<profile>-report-page.png`), footer included.
-- **Every screen.** `vp run gallery-ui`. `scripts/ui-gallery.cjs` draws each page in four profiles, among them every place in Settings, the first run, the sign-in page, and the guest's answer page before and after an answer (these last three with nobody signed in). It checks that each is drawn, does not scroll sideways and keeps its words readable, with no browser error, and keeps one picture per screen and look.
+- **Every screen.** `vp run gallery-ui`. `scripts/ui-gallery.cjs` draws each page in four profiles, among them every place in Settings, the first run, the sign-in page, and the guest's answer page before and after an answer (these last three with nobody signed in). It checks that each is drawn, does not scroll sideways and keeps its words readable, with no browser error, that Protocol's sign and name lead the sign-in page and the working screens once, and that a guest's page shows neither, and keeps one picture per screen and look.
 - **Proof.** `run.log` and the crops in `shots/`.
 
 ## Gotchas

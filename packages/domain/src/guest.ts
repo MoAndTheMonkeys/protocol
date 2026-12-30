@@ -77,8 +77,8 @@ export const DEFAULT_BRANDING: Branding = {
   nameAr: "بروتوكول",
   nameEn: "Protocol",
   logo: null,
-  primary: "#1E3055",
-  secondary: "#C8963A",
+  primary: "#11131B",
+  secondary: "#B299FF",
 };
 
 export const PATCH_FIELDS = [

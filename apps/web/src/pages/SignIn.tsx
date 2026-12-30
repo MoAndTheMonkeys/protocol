@@ -47,6 +47,7 @@ function Password({
 }
 
 type Mode = "in" | "up" | "forgot";
+const TITLES: Record<Mode, () => string> = { in: () => t.signInTitle, up: () => t.signUp, forgot: () => t.forgotPassword };
 type Told = { tone: "ok" | "err"; text: string };
 
 const confirmedHere = () => `${window.location.pathname}?confirmed=1`;
@@ -137,7 +138,7 @@ export function SignIn({ title, sub, logo, after }: { title?: string; sub?: stri
   );
 
   return (
-    <AuthFrame title={title ?? t.appName} sub={mode === "forgot" ? t.forgotSub : (sub ?? t.signInSub)} logo={logo} foot>
+    <AuthFrame title={title ?? TITLES[mode]()} sub={mode === "forgot" ? t.forgotSub : sub} logo={logo} foot>
       <form onSubmit={submit}>
         {mode !== "forgot" && config.data?.googleEnabled && (
           <>

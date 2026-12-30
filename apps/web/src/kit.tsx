@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { STATUSES, type Status, type Tally } from "@protocol/domain";
+import { DEFAULT_BRANDING, STATUSES, type Status, type Tally } from "@protocol/domain";
 import { t } from "./strings.ts";
 import { DEFAULT_LOGO } from "./lib/brand.ts";
-import { listSep } from "./lib/i18n.ts";
+import { listSep, pick } from "./lib/i18n.ts";
+import { linkClick } from "./lib/router.ts";
 import { statusChoices, statusLabel } from "./lib/words.ts";
 import { Icon, SepLine, Sheet, useToast, type IconName } from "./ui.tsx";
 
@@ -240,5 +241,14 @@ export function Logo() {
       <source media="(prefers-reduced-motion: reduce)" srcSet={DEFAULT_LOGO} />
       <img className="mark" src="/icon-animated.svg" alt="" />
     </picture>
+  );
+}
+
+export function AppHome() {
+  return (
+    <a className="app-home" href="/" onClick={linkClick}>
+      <Logo />
+      <b>{pick(DEFAULT_BRANDING.nameAr, DEFAULT_BRANDING.nameEn)}</b>
+    </a>
   );
 }

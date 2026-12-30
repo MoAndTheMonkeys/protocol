@@ -22,8 +22,8 @@
   inset-inline-end: -6px;
   min-width: 20px;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-action);
+  color: var(--color-on-action);
   font-size: 13px;
   line-height: 20px;
 }
@@ -351,7 +351,7 @@
 .carry input {
   width: 20px;
   height: 20px;
-  accent-color: var(--color-primary);
+  accent-color: var(--color-action);
 }
 .copycounts {
   display: flex;

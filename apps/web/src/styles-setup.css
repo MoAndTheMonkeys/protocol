@@ -41,7 +41,7 @@
   transition: inset-inline-start 0.15s;
 }
 .switch input:checked {
-  background: var(--color-primary);
+  background: var(--color-action);
 }
 .switch input:checked::after {
   inset-inline-start: 21px;
@@ -69,7 +69,7 @@
 .showin input {
   width: 20px;
   height: 20px;
-  accent-color: var(--color-primary);
+  accent-color: var(--color-action);
 }
 
 .chips {
@@ -198,10 +198,9 @@
   gap: 8px;
 }
 .wz-head .top img {
-  height: 30px;
-  max-width: 80px;
+  height: 40px;
+  max-width: 106px;
   object-fit: contain;
-  border-radius: 7px;
 }
 .wz-head .step {
   font-size: 13px;
@@ -220,10 +219,10 @@
   background: var(--color-border-subtle);
 }
 .wz-progress i.on {
-  background: var(--color-primary);
+  background: var(--color-action);
 }
 .wz-progress i.now {
-  background: var(--color-primary);
+  background: var(--color-action);
   opacity: 0.45;
 }
 .wz-progress i.skip {

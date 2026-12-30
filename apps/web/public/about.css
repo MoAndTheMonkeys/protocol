@@ -16,17 +16,18 @@ main {
 header {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
 }
 header img {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  display: block;
+  width: 112px;
+  height: 112px;
 }
 h1 {
-  font-size: 28px;
+  font-size: 40px;
+  line-height: 1.4;
   margin: 0;
-  color: #1e3055;
+  color: #11131b;
 }
 .sub {
   color: #4b5563;
@@ -35,13 +36,13 @@ h1 {
 h2 {
   font-size: 19px;
   margin: 28px 0 6px;
-  color: #1e3055;
+  color: #11131b;
 }
 .cta {
   display: inline-block;
   margin-top: 24px;
-  background: #1e3055;
-  color: #fff;
+  background: #b299ff;
+  color: #11131b;
   text-decoration: none;
   padding: 12px 26px;
   border-radius: 8px;
@@ -60,7 +61,7 @@ footer {
   font-size: 14px;
 }
 a {
-  color: #1e3055;
+  color: #11131b;
 }
 ul {
   padding-inline-start: 22px;

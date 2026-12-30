@@ -6,6 +6,8 @@ export const signinEn: typeof signinAr = {
   brandLine: "From invitation to seat",
   brandSub: "Guest lists, invitations, seating, the door and the report in one place.",
   password: "Password",
+  signInTitle: "Sign in",
+  madeBy: "Made by MO and The Monkeys",
   signIn: "Sign in",
   signUp: "Create account",
   haveAccount: "Have an account? Sign in",

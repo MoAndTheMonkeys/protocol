@@ -1,13 +1,18 @@
 :root {
-  --color-primary: #1e3055;
+  --color-sign: #11131b;
+  --color-on-sign: #fff9ec;
+  --color-primary: #11131b;
   --color-on-primary: #ffffff;
-  --color-secondary: #c8963a;
+  --color-secondary: #b299ff;
   --color-on-secondary: #0e1930;
   --color-primary-text: var(--color-primary);
   --color-primary-hover: color-mix(in srgb, var(--color-primary) 85%, black);
   --color-primary-soft: color-mix(in srgb, var(--color-primary) 8%, white);
   --color-secondary-soft: color-mix(in srgb, var(--color-secondary) 14%, white);
   --color-secondary-border: color-mix(in srgb, var(--color-secondary) 45%, white);
+  --color-action: var(--color-primary);
+  --color-on-action: var(--color-on-primary);
+  --color-action-hover: var(--color-primary-hover);
   --color-accent: #17b26a;
   --color-bg: color-mix(in srgb, var(--color-primary) 4%, #fbfbfa);
   --color-surface: #ffffff;
@@ -64,6 +69,15 @@
   --font: "IBM Plex Sans Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
+:root:not([data-look="own"]) {
+  --color-action: var(--color-secondary);
+  --color-on-action: var(--color-on-secondary);
+  --color-action-hover: color-mix(in srgb, var(--color-secondary) 86%, black);
+  --color-primary-text: color-mix(in srgb, var(--color-secondary) 45%, var(--color-primary));
+  --color-primary-soft: color-mix(in srgb, var(--color-secondary) 20%, white);
+  --color-bg: color-mix(in srgb, var(--color-secondary) 6%, #fbfbfa);
+  --nav-bg: var(--color-sign);
+}
 @media screen {
   :root[data-theme="dark"] {
     --color-primary-text: color-mix(in srgb, var(--color-primary) 38%, white);
@@ -113,6 +127,14 @@
     --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.7);
     color-scheme: dark;
     --color-selected: color-mix(in srgb, var(--color-primary) 34%, #3a4146);
+  }
+  :root[data-theme="dark"]:not([data-look="own"]) {
+    --color-primary: color-mix(in srgb, var(--color-secondary) 18%, var(--color-sign));
+    --color-primary-text: var(--color-secondary);
+    --color-primary-soft: color-mix(in srgb, var(--color-secondary) 24%, #171b1d);
+    --color-action-hover: color-mix(in srgb, var(--color-secondary) 86%, white);
+    --nav-bg: var(--color-sign);
+    --color-bg: color-mix(in srgb, var(--color-primary) 7%, #0d1011);
   }
 }
 
@@ -196,10 +218,28 @@ h3 {
   object-fit: contain;
 }
 .topbar .brand .mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 36px;
+  height: 36px;
   flex: none;
+}
+.app-home {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--nav-text);
+  text-decoration: none;
+}
+.app-home .mark {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.app-home b {
+  font-size: 22px;
+  line-height: 32px;
+}
+.topbar .app-home {
+  display: none;
 }
 .topbar .brand b {
   font-size: 15px;
@@ -270,19 +310,19 @@ h3 {
   white-space: nowrap;
 }
 .btn.primary {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--color-on-action);
 }
 .btn:hover:not(:disabled) {
   border-color: var(--color-border-strong);
 }
 .btn.primary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  background: var(--color-action-hover);
+  border-color: var(--color-action-hover);
 }
 .btn.primary:active {
-  background: var(--color-primary-hover);
+  background: var(--color-action-hover);
 }
 .btn.secondary {
   background: var(--color-secondary);
@@ -513,9 +553,9 @@ textarea.input {
   white-space: nowrap;
 }
 .chip[aria-pressed="true"] {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-action);
   font-weight: 600;
 }
 .chip select {
@@ -1082,15 +1122,15 @@ table.data th {
   box-shadow: var(--shadow-md);
 }
 .auth .logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  gap: 16px;
   margin-bottom: 8px;
 }
-.auth .logo img {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
+.auth .logo img,
+.app-wait img {
+  display: block;
+  width: 96px;
+  height: 96px;
 }
 .auth h1 {
   font-size: 24px;
@@ -1136,7 +1176,7 @@ table.data th {
   width: 20px;
   height: 20px;
   border: 3px solid var(--color-border);
-  border-top-color: var(--color-primary);
+  border-top-color: var(--color-action);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -1430,8 +1470,8 @@ table.data th {
   height: 44px;
   border-radius: var(--radius-full);
   border: 0;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-action);
+  color: var(--color-on-action);
   display: grid;
   place-items: center;
   flex: none;
@@ -1700,7 +1740,7 @@ table.data th {
   height: 22px;
   flex: none;
   margin-top: 1px;
-  accent-color: var(--color-primary);
+  accent-color: var(--color-action);
 }
 .check.consent {
   margin-top: 14px;

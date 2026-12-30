@@ -7,6 +7,8 @@ How Protocol looks and behaves. Where this page and the code differ, the code is
 The person using this has a list of names, a phone in the hand and a guest of honour at the door. Each screen answers three questions in this order: where do we stand, what needs me now, who is it. Everything else is one tap away.
 
 - **The organisation's colour carries the navigation; the content stays quiet.** The menu is the organisation's primary colour. Every grey carries a drop of it, so each organisation's Protocol feels like its own. The secondary colour marks one thing only: where you are, or what needs you.
+- **Protocol has one sign: its icon with its plain name.** It opens the app at full size on the sign-in page (`AuthFrame.tsx`), stands at the head of the menu on every working screen and leads home (`AppHome` in `kit.tsx`), and waits with the person while the app loads (`Screenful`). The drawing is never changed, and it shows once on a screen. A guest never sees it: guest pages carry the organisation's logo alone.
+- **The house look is the logo's own.** Until an organisation picks its colours, Protocol wears Night `#11131B` and lilac `#B299FF`: lilac fills the main button and what is chosen, with dark words on it. `--color-action` holds that fill; for an organisation with its own colours it is their primary colour.
 - **The pulse is the signature.** One proportional bar of the guests' answers (`Pulse` in `kit.tsx`), the same on home, the event, the list. Where it can filter, tapping a status filters.
 - **Density follows the device.** A desk shows many guests in a table; a phone shows compact rows. Neither shows a page of controls before the first name.
 
